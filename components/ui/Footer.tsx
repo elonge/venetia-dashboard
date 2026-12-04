@@ -39,6 +39,7 @@ const baseColumns: FooterColumn[] = [
   {
     heading: 'Additional Resources',
     links: [
+      { href: '/asquith-letters-venetia-stanley', label: 'Asquith–Venetia Letters' },
       { href: '/precipice-fact-vs-fiction', label: 'Fact vs. Fiction' },
       { href: '/edwin-montagu-precipice', label: 'Edwin Montagu' },
       { href: '/venetia-stanley-edwin-montagu-marriage', label: 'Venetia Montagu Marriage' },

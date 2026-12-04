@@ -50,9 +50,9 @@ function InlineArchiveFigure({ src, alt, caption, className = "", imgClassName =
 
 function QuestionHeading({ children }: QuestionHeadingProps) {
   return (
-    <h3 className="text-[1.75rem] md:text-[1.95rem] font-serif font-semibold leading-tight text-accent-brown mb-4">
+    <h2 className="text-[1.75rem] md:text-[1.95rem] font-serif font-semibold leading-tight text-accent-brown mb-4">
       {children}
-    </h3>
+    </h2>
   );
 }
 
@@ -139,7 +139,8 @@ export default function EdwinMontaguPrecipicePage() {
   const [activeId, setActiveId] = useState<string>("");
 
   const sections = [
-    { id: "real-person", title: "Real Person?" },
+    { id: "real-person", title: "Biography & Real Person" },
+    { id: "politics-zionism", title: "Political Career & Balfour" },
     { id: "appearance", title: "His Appearance" },
     { id: "love", title: "Did He Love Venetia?" },
     { id: "marriage", title: "Why She Married Him" },
@@ -225,13 +226,13 @@ export default function EdwinMontaguPrecipicePage() {
                     <span>Historical Guide</span>
                   </div>
                   <h1 className="text-4xl md:text-5xl font-serif font-bold text-navy mb-6">
-                    Who Was Edwin Montagu? The Real Man Behind Precipice
+                    Edwin Montagu (1879–1924): Biography, Politics &amp; the Real Man Behind Precipice
                   </h1>
                   <p className="text-xl text-navy/80 font-serif italic">
-                    A source-grounded FAQ on the politician, the marriage, and the controversy around his historical legacy.
+                    A source-grounded biography and FAQ on the Liberal statesman, Secretary of State for India, his marriage to Venetia Stanley, and his portrayal in Robert Harris&apos;s Precipice.
                   </p>
                   <p className="mt-4 text-base italic text-navy/85">
-                    This guide follows the questions readers actually ask after finishing Precipice: who Edwin Montagu was, what he believed, and where the novel stays close to history versus where it dramatizes.
+                    This guide covers both Edwin Samuel Montagu&apos;s political career and the questions readers ask after finishing Precipice: who he was, why he opposed the Balfour Declaration, what happened in his marriage, and how he died.
                   </p>
                 </div>
                 <figure className="not-prose w-full md:w-35 md:shrink-0 border-4 border-[#FDFBF7] shadow-md">
@@ -243,6 +244,29 @@ export default function EdwinMontaguPrecipicePage() {
                   <figcaption className="mt-2 text-sm italic text-stone-500">Venetia Stanley and Edwin Montagu, 1915.</figcaption>
                 </figure>
               </div>
+              <dl className="not-prose mt-8 grid grid-cols-2 gap-4 rounded-sm border border-border-beige bg-section-bg/80 p-5 text-sm sm:grid-cols-4">
+                <div>
+                  <dt className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-gray">Born</dt>
+                  <dd className="mt-1 font-serif text-navy">6 Feb 1879, London</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-gray">Died</dt>
+                  <dd className="mt-1 font-serif text-navy">15 Nov 1924 (aged 45)</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-gray">Key Office</dt>
+                  <dd className="mt-1 font-serif text-navy">Secretary of State for India (1917–1922)</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-gray">Spouse</dt>
+                  <dd className="mt-1 font-serif text-navy">
+                    <Link href="/venetia" className="underline decoration-accent-brown/40 underline-offset-2 hover:text-accent-brown">
+                      Venetia Stanley
+                    </Link>{" "}
+                    (m. 1915)
+                  </dd>
+                </div>
+              </dl>
             </header>
 
             <div className="space-y-12">
@@ -265,6 +289,28 @@ export default function EdwinMontaguPrecipicePage() {
                   caption="A formal portrait of Edwin Samuel Montagu, whose political career and marriage to Venetia made him central to the wider story."
                   className="max-w-[20rem] mx-auto"
                 />
+              </section>
+
+              <HistoricalDivider icon="nib" />
+
+              <section id="politics-zionism" className="scroll-mt-20">
+                <QuestionHeading>
+                  Was Edwin Montagu Jewish and what was his political career and stance on Zionism?
+                </QuestionHeading>
+                <div className="bg-white/50 p-6 rounded-sm border-l-4 border-accent-green/30 mb-4">
+                  <p className="font-bold text-navy mb-2">
+                    The Short Answer: Yes — Montagu was a senior Liberal Cabinet minister, Secretary of State for India, and the only Jewish member of the 1917 British Cabinet, where he strongly opposed the Balfour Declaration.
+                  </p>
+                  <p className="m-0">
+                    Born the second son of banker Samuel Montagu (1st Baron Swaythling) and educated at Trinity College, Cambridge, Edwin Montagu served as Liberal MP for Chesterton (1906–1918) and Cambridgeshire (1918–1922), rising from H.H. Asquith&apos;s Parliamentary Private Secretary to Financial Secretary to the Treasury, Minister of Munitions (1916), and Secretary of State for India (1917–1922).
+                  </p>
+                </div>
+                <p>
+                  Montagu left two lasting marks on British imperial history. First, as Secretary of State for India, he delivered the August 1917 declaration committing Britain to the progressive realization of responsible government in India and co-authored the <strong>Montagu–Chelmsford Reforms</strong> (enacted in the Government of India Act 1919).
+                </p>
+                <p>
+                  Second, as an assimilated British Jew, he was the fiercest Cabinet opponent of political Zionism. In August 1917 he circulated a memorandum titled <em>&quot;The Anti-Semitism of the Present Government,&quot;</em> warning that declaring Palestine a &quot;national home for the Jewish people&quot; risked implying that Jews were a separate nation rather than full citizens of Britain and their home countries. His objections led the Cabinet to add the clause protecting the &quot;rights and political status enjoyed by Jews in any other country&quot; to the final Balfour Declaration.
+                </p>
               </section>
 
               <HistoricalDivider icon="ink" />
@@ -358,7 +404,13 @@ export default function EdwinMontaguPrecipicePage() {
                   At first, Montagu seems not to have grasped the full nature of Asquith’s feelings, seeing him simply as an older friend who enjoyed Venetia’s company. But by late 1914 and early 1915, the situation was impossible to miss. Venetia showed Montagu some of Asquith’s letters, and what he read convinced him that the relationship had gone too far.
                 </p>
                 <p>
-                  He was jealous, but also genuinely worried: Asquith was leading Britain during a world war, and Montagu feared that his obsession with Venetia might damage his focus and judgment. The letters therefore mattered twice over — personally, because they revealed the rival who dominated Venetia’s emotional life, and politically, because they exposed how vulnerable the Prime Minister had become.
+                  He was jealous, but also genuinely worried: Asquith was leading Britain during a world war, and Montagu feared that his obsession with Venetia might damage his focus and judgment. The letters therefore mattered twice over — personally, because they revealed the rival who dominated Venetia’s emotional life, and politically, because they exposed how vulnerable the Prime Minister had become. Explore the complete correspondence in our{' '}
+                  <Link
+                    href="/asquith-letters-venetia-stanley"
+                    className="font-semibold text-accent-brown underline decoration-accent-brown/40 underline-offset-4 hover:text-navy"
+                  >
+                    guide to Asquith&apos;s letters to Venetia Stanley
+                  </Link>.
                 </p>
               <Link
                   href="/chapter/asquith-state-secrets-venetia-stanley"
@@ -401,11 +453,20 @@ export default function EdwinMontaguPrecipicePage() {
               <section id="death" className="scroll-mt-20">
                 <QuestionHeading>How did Edwin Montagu die?</QuestionHeading>
                 <div className="bg-white/50 p-6 rounded-sm border-l-4 border-accent-amber/30 mb-4">
-                  <p className="font-bold text-navy mb-2">The Short Answer: Edwin Montagu died of blood poisoning on November 15, 1924, at the age of 45.</p>
+                  <p className="font-bold text-navy mb-2">The Short Answer: Edwin Montagu died of blood poisoning on 15 November 1924 in London, at the age of 45.</p>
                   <p className="m-0">
-                    His early death cut short what had already been a consequential political career and fixed his legacy within a turbulent wartime and postwar decade.
+                    His early death followed two years of declining health after David Lloyd George forced him to resign as Secretary of State for India in March 1922 and he lost his Cambridgeshire parliamentary seat that November.
                   </p>
                 </div>
+                <p>
+                  Exhausted by political isolation and an unhappy marriage, Montagu briefly turned to business and financial work in London before falling fatally ill in the autumn of 1924. He left Venetia a widow with their one-year-old daughter, Judith; read what happened next in{' '}
+                  <Link
+                    href="/venetia-stanley-after-1915"
+                    className="font-semibold text-accent-brown underline decoration-accent-brown/40 underline-offset-4 hover:text-navy"
+                  >
+                    Venetia Stanley after 1915
+                  </Link>.
+                </p>
               </section>
 
               <HistoricalDivider icon="flourish" />

@@ -249,12 +249,19 @@ export default function VenetiaStanleyAfter1915Page() {
                     Search interest around Venetia Stanley often begins with her portrayal in Robert Harris&apos;s novel <em>Precipice</em> or her letters with H.H. Asquith. But readers inevitably want the full picture: whether the Montagu marriage survived, what widowhood changed, and how her daughter Judith became the focus of enduring society gossip.
                   </p>
                   <p className="mt-4 max-w-3xl text-base leading-relaxed text-navy/80">
-                    For her early life, Asquith letters, contemporary portraits, and rare 1928 footage, read our main{' '}
+                    For her early life, contemporary portraits, and rare 1928 footage, read our main{' '}
                     <Link
                       href="/venetia"
                       className="font-semibold text-accent-brown underline underline-offset-4 hover:text-accent-green"
                     >
                       biography of Venetia Stanley
+                    </Link>
+                    , or explore{' '}
+                    <Link
+                      href="/asquith-letters-venetia-stanley"
+                      className="font-semibold text-accent-brown underline underline-offset-4 hover:text-accent-green"
+                    >
+                      H.H. Asquith&apos;s letters to Venetia Stanley
                     </Link>.
                   </p>                
                 </div>

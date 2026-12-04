@@ -9,6 +9,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/1914-diary': '1914 Diary',
   '/about': 'About',
   '/archive_search': 'Archive Search',
+  '/asquith-letters-venetia-stanley': 'Asquith Letters to Venetia',
   '/chapter': 'Chapters',
   '/chat': 'Chat',
   '/data-room': 'Data Room',

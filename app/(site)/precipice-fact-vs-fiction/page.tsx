@@ -51,9 +51,9 @@ function InlineArchiveFigure({ src, alt, caption }: InlineArchiveFigureProps) {
 
 function QuestionHeading({ children }: QuestionHeadingProps) {
   return (
-    <h3 className="text-[1.75rem] md:text-[1.95rem] font-serif font-semibold leading-tight text-accent-brown mb-4">
+    <h2 className="text-[1.75rem] md:text-[1.95rem] font-serif font-semibold leading-tight text-accent-brown mb-4">
       {children}
-    </h3>
+    </h2>
   );
 }
 
@@ -240,14 +240,68 @@ export default function PrecipiceFactVsFictionPage() {
                 <h2 className="text-[1.75rem] md:text-[1.95rem] font-serif font-semibold leading-tight text-accent-brown mb-4">
                   Is Precipice by Robert Harris based on a true story?
                 </h2>
-                <div className="bg-white/50 p-6 rounded-sm border-l-4 border-accent-green/30 mb-4">
-                  <p className="font-bold text-navy mb-2">The Short Answer: Yes, but it is historical fiction.</p>
+                <div className="bg-white/50 p-6 rounded-sm border-l-4 border-accent-green/30 mb-6">
+                  <p className="font-bold text-navy mb-2">The Short Answer: Yes — Robert Harris&apos;s Precipice is based closely on a true story, with one fictional investigator added as a narrative lens.</p>
                   <p className="m-0">
-                    Robert Harris built <span className="italic">Precipice</span> around real people and documented events, especially the letters between Prime Minister H.H. Asquith and Venetia Stanley.
+                    Prime Minister H.H. Asquith really did write over 500 surviving letters to 26-year-old Venetia Stanley during the 1914–1915 World War I crisis, sharing Cabinet secrets and official telegrams. Harris quotes directly from Asquith&apos;s real letters while inventing intelligence officer Paul Deemer and dramatizing private conversations.
                   </p>
                 </div>
+
+                <div className="not-prose overflow-x-auto rounded-sm border border-border-beige bg-card-bg/90 shadow-sm mb-6">
+                  <table className="w-full text-left text-sm border-collapse">
+                    <thead>
+                      <tr className="border-b border-border-beige bg-section-bg text-[11px] font-black uppercase tracking-[0.14em] text-navy">
+                        <th className="px-4 py-3">Element in <em>Precipice</em></th>
+                        <th className="px-4 py-3">Verdict</th>
+                        <th className="px-4 py-3">Primary-Source Reality</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border-beige/70 text-slate">
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">Asquith&apos;s wartime letters to Venetia</td>
+                        <td className="px-4 py-3 font-bold text-accent-green">True</td>
+                        <td className="px-4 py-3">Over 500 letters survive (written up to 3× a day, including from Cabinet meetings).</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">Paul Deemer (police / intelligence officer)</td>
+                        <td className="px-4 py-3 font-bold text-accent-brown">Fictional</td>
+                        <td className="px-4 py-3">Invented by Robert Harris to dramatize wartime surveillance and leaks.</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">Secret telegrams &amp; car-window leak</td>
+                        <td className="px-4 py-3 font-bold text-accent-green">True</td>
+                        <td className="px-4 py-3">Asquith enclosed confidential papers and admitted tossing a secret memo from his car in Aug 1914.</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">Venetia&apos;s replies to Asquith</td>
+                        <td className="px-4 py-3 font-bold text-accent-amber">Mostly Lost</td>
+                        <td className="px-4 py-3">Asquith destroyed nearly all her letters; Harris reconstructs her voice from Asquith&apos;s answers.</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">Edwin Montagu &amp; Jewish conversion</td>
+                        <td className="px-4 py-3 font-bold text-accent-green">True</td>
+                        <td className="px-4 py-3">
+                          Venetia converted and{' '}
+                          <Link href="/venetia-stanley-edwin-montagu-marriage" className="underline decoration-accent-brown/40 underline-offset-2 hover:text-navy">
+                            married Edwin Montagu
+                          </Link>{' '}
+                          in July 1915; see our{' '}
+                          <Link href="/edwin-montagu-precipice" className="underline decoration-accent-brown/40 underline-offset-2 hover:text-navy">
+                            Edwin Montagu biography
+                          </Link>.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">The 1915 Shells Scandal &amp; Coalition</td>
+                        <td className="px-4 py-3 font-bold text-accent-green">True</td>
+                        <td className="px-4 py-3">Munitions shortages and Fisher&apos;s resignation ended Asquith&apos;s Liberal government in May 1915.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
                 <p>
-                  This page separates what is historically verified from what is dramatized for the novel.
+                  Below, we fact-check twelve specific questions from <span className="italic">Precipice</span> directly against the surviving primary sources.
                 </p>
               </section>
 
@@ -264,7 +318,13 @@ export default function PrecipiceFactVsFictionPage() {
                   </p>
                 </div>
                 <p>
-                  What makes <span className="italic">Precipice</span> so compelling is that Harris uses many of Asquith&apos;s actual words. The Prime Minister really did share top-secret telegrams, discussed the movements of the fleet, and revealed the inner workings of his Cabinet to a woman half his age. 
+                  What makes <span className="italic">Precipice</span> so compelling is that Harris uses many of Asquith&apos;s actual words. The Prime Minister really did share top-secret telegrams, discussed the movements of the fleet, and revealed the inner workings of his Cabinet to a woman half his age. For the full chronological guide to the correspondence, see{' '}
+                  <Link
+                    href="/asquith-letters-venetia-stanley"
+                    className="font-semibold text-accent-brown underline decoration-accent-brown/40 underline-offset-4 hover:text-navy"
+                  >
+                    H.H. Asquith&apos;s letters to Venetia Stanley
+                  </Link>.
                 </p>
                 <div className="mt-6 flex flex-col items-start gap-2">
                   <Link
@@ -485,7 +545,20 @@ export default function PrecipiceFactVsFictionPage() {
                   caption="Venetia Stanley with her daughter Judith."
                 />
                 <p>
-                  After Edwin&apos;s early death in 1924, Venetia lived a colorful, independent life, traveling widely and remaining a fixture in British social circles until her death in 1948.
+                  After Edwin&apos;s early death in 1924, Venetia lived a colorful, independent life, traveling widely and remaining a fixture in British social circles until her death in 1948. Read the full documented account in{' '}
+                  <Link
+                    href="/venetia-stanley-after-1915"
+                    className="font-semibold text-accent-brown underline decoration-accent-brown/40 underline-offset-4 hover:text-navy"
+                  >
+                    Venetia Stanley after 1915
+                  </Link>{' '}
+                  and explore{' '}
+                  <Link
+                    href="/edwin-montagu-precipice"
+                    className="font-semibold text-accent-brown underline decoration-accent-brown/40 underline-offset-4 hover:text-navy"
+                  >
+                    the real story of Edwin Montagu
+                  </Link>.
                 </p>
                 <RelatedChapterLink href="/chapter/asquith-venetia-after-1915" chapterTitle="Read more about Venetia Stanley's life after announcing her engagement to Edwin Montagu in 1915" />
               </section>

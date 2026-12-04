@@ -1,11 +1,18 @@
 import { Metadata } from "next";
 
 const PAGE_URL = "https://www.thevenetiaproject.com/edwin-montagu-precipice";
+const PAGE_TITLE = "Edwin Montagu (1879–1924): Biography, Politics & Precipice";
+const PAGE_DESCRIPTION =
+  "Who was Edwin Montagu (1879–1924)? Biography of the British Liberal statesman, Secretary of State for India, Balfour Declaration critic, husband of Venetia Stanley, and real figure behind Precipice.";
 
 export const metadata: Metadata = {
-  title: "Edwin Montagu (1879–1924): Biography & Precipice",
-  description:
-    "A biography of Edwin Samuel Montagu: Liberal politician, Secretary of State for India, husband of Venetia Stanley, and the real figure behind Precipice.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/edwin-montagu/Edwin_Samuel_Montagu.jpg"],
+  },
   alternates: {
     canonical: PAGE_URL,
   },
@@ -32,9 +39,10 @@ const personSchema = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Edwin Montagu (1879–1924): Biography and the Real Man Behind Precipice",
-  description: metadata.description,
+  headline: "Edwin Montagu (1879–1924): Biography, Politics and the Real Man Behind Precipice",
+  description: PAGE_DESCRIPTION,
   mainEntityOfPage: PAGE_URL,
+  image: "https://www.thevenetiaproject.com/edwin-montagu/Edwin_Samuel_Montagu.jpg",
   about: { "@id": `${PAGE_URL}#edwin-montagu` },
   author: { "@type": "Organization", name: "The Venetia Project" },
   publisher: { "@type": "Organization", name: "The Venetia Project" },
@@ -105,7 +113,7 @@ const faqSchema = {
       name: "How did Edwin Montagu die?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Edwin Montagu died in 1924 at age 44 after a period of ill health.",
+        text: "Edwin Montagu died of blood poisoning on 15 November 1924 in London at the age of 45, following a period of declining health after leaving the Cabinet and Parliament in 1922.",
       },
     },
     {

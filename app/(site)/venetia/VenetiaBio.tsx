@@ -178,10 +178,17 @@ const hobbies = [
 
 const faqItems: FaqItem[] = [
   {
-    question: 'Did Venetia Stanley and Asquith have an affair?',
+    question: 'Were Asquith and Venetia Stanley lovers?',
     answer: (
       <>
-        That remains contested. The surviving letters show extraordinary intimacy, emotional dependence, and a level of candor that was already risky for a serving prime minister, but they do not prove a physical sexual relationship. Asquith often framed the bond in intellectual and emotional terms, treating Venetia as the mind he most wanted beside him. Most careful readings therefore separate what the correspondence certainly reveals from what later rumor only inferred.
+        Historians generally conclude their relationship was an intense emotional and intellectual attachment rather than a proven sexual affair. Over 500 surviving letters show extraordinary intimacy, dependence, and political candor from a serving prime minister, but they do not prove a physical affair. Explore the complete correspondence, state secrets, and breakup timeline in our{' '}
+        <Link
+          href="/asquith-letters-venetia-stanley"
+          className="font-semibold text-accent-green underline decoration-accent-green/40 underline-offset-4 transition-colors hover:text-navy"
+        >
+          guide to H.H. Asquith&apos;s letters to Venetia Stanley
+        </Link>
+        .
       </>
     ),
   },
@@ -209,7 +216,30 @@ const faqItems: FaqItem[] = [
     ),
   },
   {
-    question: 'Is Robert Harris\' Precipice based on a true story?',
+    question: 'Did Venetia Stanley have children?',
+    answer: (
+      <>
+        Yes. Venetia gave birth to one daughter, Judith Montagu, on 6 February 1923. Decades of interwar society gossip questioned whether Edwin Montagu was Judith&apos;s biological father, often pointing to William Humble Eric Ward (later 3rd Earl of Dudley), though no definitive proof survives. Read the full source-grounded account of Judith and the paternity question in{' '}
+        <Link
+          href="/venetia-stanley-after-1915"
+          className="font-semibold text-accent-green underline decoration-accent-green/40 underline-offset-4 transition-colors hover:text-navy"
+        >
+          Venetia Stanley after 1915
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: 'Who was Venetia Stanley to Winston and Clementine Churchill?',
+    answer: (
+      <>
+        Venetia Stanley was Clementine Churchill&apos;s cousin through the Stanley family (Venetia&apos;s father, Lord Sheffield, was the brother of Clementine&apos;s grandmother, Lady Airlie) and a close companion in the Edwardian Churchill and Asquith circles. She served as a bridesmaid at Winston and Clementine Churchill&apos;s wedding on 12 September 1908 at St Margaret&apos;s, Westminster, and frequently joined their family holidays and London gatherings.
+      </>
+    ),
+  },
+  {
+    question: "Is Robert Harris's Precipice based on a true story?",
     answer: (
       <>
         Yes, closely, though it remains a novel rather than a documentary reconstruction. Harris built the book around real people, real letters, and real wartime tensions, especially the Asquith-Stanley correspondence. Some scenes and connective tissue are dramatized for narrative effect, but the underlying scandal and political stakes are historical. For the fuller source-by-source breakdown, see the{' '}
@@ -227,7 +257,7 @@ const faqItems: FaqItem[] = [
     question: 'What happened to Venetia Stanley after 1915?',
     answer: (
       <>
-        She married Edwin Montagu in 1915, became a mother, and was widowed in 1924. Read the documented story of her marriage, widowhood, later relationships, and life through 1948 in{' '}
+        She married Edwin Montagu in 1915, became a mother in 1923, and was widowed when Edwin died in 1924. Read the documented story of her marriage, widowhood, later relationships, and life through 1948 in{' '}
         <Link
           href="/venetia-stanley-after-1915"
           className="font-semibold text-accent-green underline decoration-accent-green/40 underline-offset-4 transition-colors hover:text-navy"
@@ -370,14 +400,64 @@ export default function VenetiaBio() {
                 </h2>
                 <div className="space-y-4 text-base md:text-lg leading-relaxed text-slate">
                   <p>
-                    Venetia Stanley is best known through her relationship with H.H. Asquith, whose surviving letters reveal extraordinary intimacy, emotional dependence, and political candor while he was serving as prime minister. Those letters place her unusually close to the private and political world of Asquith&apos;s wartime government.
+                    Beatrice Venetia Stanley (22 August 1887 – 3 August 1948) was an English aristocrat, youngest daughter of Lord Sheffield (4th Baron Stanley of Alderley), and a central figure in Edwardian political society. She is best known through her extraordinary wartime correspondence with British Prime Minister H.H. Asquith, who wrote her more than 500 surviving letters between 1910 and May 1915—often from the Cabinet table—sharing sensitive diplomatic and military secrets.
                   </p>
                   <p>
-                    In 1915 she converted to Judaism and married Edwin Montagu, later Secretary of State for India. Her life did not end with the Asquith correspondence: she lived for more than three decades afterward, becoming a society hostess and remaining a subject of fascination, gossip, and conflicting contemporary accounts.
+                    Raised in the intellectual Stanley family and closely linked to both the Asquith and Churchill circles (she was Clementine Churchill&apos;s cousin and a bridesmaid at Winston and Clementine&apos;s 1908 wedding), Venetia broke decisively with Asquith in May 1915. That July she converted to Judaism and married Liberal Cabinet minister{' '}
+                    <Link href="/edwin-montagu-precipice" className="font-semibold text-accent-green underline decoration-accent-green/40 underline-offset-4 transition-colors hover:text-navy">
+                      Edwin Montagu
+                    </Link>
+                    , later Secretary of State for India.
                   </p>
                   <p>
-                    This page brings those accounts together with Venetia&apos;s own words, photographs, surviving archival material, and rare 1928 footage to separate what the sources show from what later legend has added.
+                    After her daughter Judith was born in 1923 and Montagu died young in 1924, Venetia lived independently for more than two decades as a sharp-witted hostess and traveler until her death in London in 1948. This biography brings together primary-source letters, contemporary judgements, photographs, and rare 1928 archival footage.
                   </p>
+                </div>
+
+                {/* Chronological Life Milestones - gives search engines clear full-life biography coverage */}
+                <div className="mt-8 grid gap-4 sm:grid-cols-2 border-t border-border-beige pt-7">
+                  <div className="border border-border-beige bg-section-bg/70 p-4 rounded-sm">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-brown mb-1">1887–1911 · Early Life</p>
+                    <h3 className="font-serif text-lg font-bold text-navy mb-1.5">Alderley Edge &amp; the Churchill Circle</h3>
+                    <p className="text-sm leading-relaxed text-slate">
+                      Born at Alderley Park in Cheshire, Venetia entered London society through her friendship with Violet Asquith and her cousin Clementine Churchill.
+                    </p>
+                  </div>
+                  <div className="border border-border-beige bg-section-bg/70 p-4 rounded-sm">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-brown mb-1">1912–1915 · Wartime Letters</p>
+                    <h3 className="font-serif text-lg font-bold text-navy mb-1.5">Asquith&apos;s Confidante</h3>
+                    <p className="text-sm leading-relaxed text-slate">
+                      Asquith wrote up to three times a day during the July Crisis and WWI, enclosing{' '}
+                      <Link href="/chapter/asquith-state-secrets-venetia-stanley" className="underline decoration-accent-green/40 underline-offset-2 hover:text-accent-green">
+                        Cabinet secrets and telegrams
+                      </Link>
+                      —the real correspondence behind{' '}
+                      <Link href="/precipice-fact-vs-fiction" className="underline decoration-accent-green/40 underline-offset-2 hover:text-accent-green">
+                        Robert Harris&apos;s <em>Precipice</em>
+                      </Link>.
+                    </p>
+                  </div>
+                  <div className="border border-border-beige bg-section-bg/70 p-4 rounded-sm">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-brown mb-1">July 1915 · Marriage</p>
+                    <h3 className="font-serif text-lg font-bold text-navy mb-1.5">Conversion &amp; Edwin Montagu</h3>
+                    <p className="text-sm leading-relaxed text-slate">
+                      Venetia converted to Judaism under Lord Swaythling&apos;s inheritance terms and{' '}
+                      <Link href="/venetia-stanley-edwin-montagu-marriage" className="underline decoration-accent-green/40 underline-offset-2 hover:text-accent-green">
+                        married Edwin Montagu
+                      </Link>
+                      , ending Asquith&apos;s dependence overnight.
+                    </p>
+                  </div>
+                  <div className="border border-border-beige bg-section-bg/70 p-4 rounded-sm">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-brown mb-1">1915–1948 · Later Life</p>
+                    <h3 className="font-serif text-lg font-bold text-navy mb-1.5">Widowhood, Judith &amp; Legacy</h3>
+                    <p className="text-sm leading-relaxed text-slate">
+                      Mother to Judith Montagu (b. 1923) and widowed in 1924, Venetia remained a magnetic society figure until 1948.{' '}
+                      <Link href="/venetia-stanley-after-1915" className="underline decoration-accent-green/40 underline-offset-2 hover:text-accent-green">
+                        Read her later life after 1915
+                      </Link>.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -531,9 +611,9 @@ export default function VenetiaBio() {
               
               {/* Left Column (2/3): In Her Own Words - OVERLAP LAYOUT */}
               <div className="w-full lg:w-2/3 space-y-6 md:space-y-8">
-                <h3 className="text-2xl md:text-3xl font-serif font-bold text-navy mb-6 md:mb-8 border-b border-navy/10 pb-3 md:pb-4">
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-navy mb-6 md:mb-8 border-b border-navy/10 pb-3 md:pb-4">
                   In Her Own Words
-                </h3>
+                </h2>
                 
                 {/* The Overlap Container */}
                 <div className="relative flex flex-col md:flex-row items-center md:items-start">
@@ -653,7 +733,7 @@ export default function VenetiaBio() {
           <div className="max-w-7xl mx-auto px-4 md:px-6">
             
             <div className="mb-10 md:mb-12 lg:mb-16 text-center">
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold text-navy mb-2 md:mb-3">Intellect & Vice</h3>
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-bold text-navy mb-2 md:mb-3">Intellect &amp; Vice</h2>
               <p className="text-muted-gray font-serif italic text-base md:text-lg">&quot;A whetted appetite and zest for the pleasures of the world&quot;</p>
             </div>
 
@@ -786,9 +866,9 @@ export default function VenetiaBio() {
               <p className="mb-3 text-[10px] font-black uppercase tracking-[0.3em] text-accent-brown">
                 Source-Grounded FAQ
               </p>
-              <h3 className="text-2xl font-serif font-bold text-navy md:text-3xl lg:text-4xl">
+              <h2 className="text-2xl font-serif font-bold text-navy md:text-3xl lg:text-4xl">
                 Frequently Asked Questions
-              </h3>
+              </h2>
               <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-slate md:text-base">
                 Venetia survives unevenly in the archive: vividly in some moments, frustratingly by rumor in others. These are the questions readers usually ask first, answered from the surviving letters and from the limits of what the evidence can honestly prove.
               </p>
@@ -809,9 +889,9 @@ export default function VenetiaBio() {
                       <span className="mb-2 block text-[10px] font-black uppercase tracking-[0.24em] text-accent-brown">
                         Question {String(index + 1).padStart(2, '0')}
                       </span>
-                      <h4 className="text-lg font-serif font-semibold leading-snug text-navy md:text-xl">
+                      <h3 className="text-lg font-serif font-semibold leading-snug text-navy md:text-xl">
                         {item.question}
-                      </h4>
+                      </h3>
                     </div>
                     <span className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-beige bg-page-bg text-navy transition-transform duration-200 group-open:rotate-90">
                       <ChevronRight className="h-4 w-4" />

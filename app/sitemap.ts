@@ -20,8 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/venetia`,
-      // Major biography + SEO update
-      lastModified: new Date('2026-08-22'),
+      // Biography narrative, PAA FAQ, and Article/FAQPage schema update
+      lastModified: new Date('2026-12-04'),
+    },
+    {
+      url: `${baseUrl}/asquith-letters-venetia-stanley`,
+      lastModified: new Date('2026-12-04'),
     },
     {
       url: `${baseUrl}/venetia-stanley-edwin-montagu-marriage`,
@@ -31,9 +35,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/edwin-montagu-precipice`,
+      lastModified: new Date('2026-12-04'),
     },
     {
       url: `${baseUrl}/precipice-fact-vs-fiction`,
+      lastModified: new Date('2026-12-04'),
     },
     {
       url: `${baseUrl}/sisi`,

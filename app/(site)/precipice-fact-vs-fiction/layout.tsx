@@ -1,12 +1,32 @@
 import { Metadata } from "next";
 
+const PAGE_URL = "https://www.thevenetiaproject.com/precipice-fact-vs-fiction";
+const PAGE_TITLE = "Is Precipice by Robert Harris a True Story? Fact vs Fiction";
+const PAGE_DESCRIPTION =
+  "Is Precipice by Robert Harris a true story? A complete fact-check of the real Asquith–Venetia Stanley letters, Paul Deemer, Edwin Montagu, and WWI events against primary sources.";
+
 export const metadata: Metadata = {
-  title: "Is Precipice by Robert Harris a True Story? Fact vs Fiction",
-  description:
-    "Is Precipice by Robert Harris a true story? A complete fact-check of the real Asquith–Venetia Stanley letters, characters, and events — verified against primary sources.",
-  alternates: {
-    canonical: "https://www.thevenetiaproject.com/precipice-fact-vs-fiction",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: ["/venetia-without-clementine.png"],
   },
+  alternates: {
+    canonical: PAGE_URL,
+  },
+};
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Is 'Precipice' by Robert Harris a True Story? Complete Fact vs Fiction Guide",
+  description: PAGE_DESCRIPTION,
+  mainEntityOfPage: PAGE_URL,
+  image: "https://www.thevenetiaproject.com/venetia-without-clementine.png",
+  author: { "@type": "Organization", name: "The Venetia Project" },
+  publisher: { "@type": "Organization", name: "The Venetia Project" },
 };
 
 
@@ -120,6 +140,10 @@ export default function PrecipiceLayout({
 }) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
