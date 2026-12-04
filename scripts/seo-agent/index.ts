@@ -11,7 +11,7 @@ import { inspectRepository } from "./repository";
 import { writeEvidence } from "./report";
 import { fetchSearchConsole } from "./search-console";
 import { fetchSerps } from "./serp";
-import type { EvidencePackage, MixpanelEvidence, SearchRow, SerpResult } from "./types";
+import type { EvidencePackage, MixpanelEvidence, SearchRow, SerpResult, SerpTaskFailure } from "./types";
 
 function dateOnly(date: Date) { return date.toISOString().slice(0, 10); }
 function periods() {
@@ -65,16 +65,35 @@ async function main() {
 
   let serpResults: SerpResult[] = [];
   let lastSuccessfulSnapshot: string | undefined;
+  let pendingSerpTasks: SerpTaskFailure[] = [];
   if (process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD) {
-    progress("DataForSEO: collecting tracked SERPs");
+    const retryTasks = previousEvidence?.serp.pendingTasks || [];
+    progress(retryTasks.length
+      ? `DataForSEO: retrying ${retryTasks.length} previously failed SERPs`
+      : "DataForSEO: collecting tracked SERPs");
     try {
-      serpResults = await fetchSerps();
-      sources.serp = `loaded ${serpResults.length} results`;
-      lastSuccessfulSnapshot = new Date().toISOString();
+      const collection = await fetchSerps(retryTasks.length ? retryTasks : undefined);
+      const completedKeys = new Set(collection.completedTasks.map((item) => `${item.query}\u0000${item.market}\u0000${item.device}`));
+      const activeMarkets = new Set(seoConfig.markets.map((market) => market.code));
+      const retained = (previousEvidence?.serp.current || []).filter((item) =>
+        activeMarkets.has(item.market) && !completedKeys.has(`${item.query}\u0000${item.market}\u0000${item.device}`));
+      serpResults = [...retained, ...collection.results];
+      pendingSerpTasks = collection.failedTasks;
+      if (pendingSerpTasks.length) {
+        sources.serp = `partial (${collection.completedTasks.length}/${collection.requestedTasks} requested SERPs completed; ${pendingSerpTasks.length} failed; retained prior results where available)`;
+        lastSuccessfulSnapshot = previousEvidence?.serp.lastSuccessfulSnapshot;
+        dataQuality.push(`Current SERP collection is partial; ${pendingSerpTasks.length} failed task${pendingSerpTasks.length === 1 ? "" : "s"} can be retried by running seo:collect again.`);
+      } else {
+        sources.serp = retryTasks.length
+          ? `completed retry of ${collection.completedTasks.length} SERPs; ${serpResults.length} results now stored`
+          : `loaded ${serpResults.length} results`;
+        lastSuccessfulSnapshot = new Date().toISOString();
+      }
     } catch (error) {
       sources.serp = `failed (${error instanceof Error ? error.message : "unknown error"})`;
       serpResults = previousEvidence?.serp.current || [];
       lastSuccessfulSnapshot = previousEvidence?.serp.lastSuccessfulSnapshot;
+      pendingSerpTasks = previousEvidence?.serp.pendingTasks || [];
       dataQuality.push(`Current SERP collection failed; ${serpResults.length ? "using the previous snapshot" : "no historical snapshot is available"}.`);
     }
   } else sources.serp = "skipped (credentials not configured)";
@@ -100,7 +119,7 @@ async function main() {
 
   const evidence: EvidencePackage = {
     schemaVersion: 2, generatedAt: new Date().toISOString(), period, sources, dataQuality,
-    searchConsole: { current, comparison }, serp: { current: serpResults, lastSuccessfulSnapshot },
+    searchConsole: { current, comparison }, serp: { current: serpResults, lastSuccessfulSnapshot, pendingTasks: pendingSerpTasks },
     repository: { pages: repoPages }, production: { checkedAt: new Date().toISOString(), pages: productionPages },
     git: { changes: gitChanges }, mixpanel,
   };

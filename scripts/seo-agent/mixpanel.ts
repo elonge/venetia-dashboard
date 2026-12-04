@@ -59,32 +59,43 @@ export async function syncMixpanel(): Promise<string> {
       .filter(Boolean)
       .map((line) => JSON.parse(line) as RawMixpanelEvent);
     if (events.length) {
+      const eventsCollection = db.collection("mixpanel_events");
+      await eventsCollection.createIndex({ projectId: 1, eventId: 1 });
+      const batchSize = 5_000;
       progress(`Mixpanel: upserting ${events.length.toLocaleString()} events into MongoDB`);
-      await db.collection("mixpanel_events").bulkWrite(
-        events.map((event) => {
-          const properties = event.properties || {};
-          const fallbackId = `${event.event}:${properties.time}:${properties.distinct_id || ""}`;
-          return {
-            updateOne: {
-              filter: {
-                projectId,
-                eventId: properties.$insert_id || fallbackId,
-              },
-              update: {
-                $set: {
+      for (let offset = 0; offset < events.length; offset += batchSize) {
+        const batch = events.slice(offset, offset + batchSize);
+        await eventsCollection.bulkWrite(
+          batch.map((event) => {
+            const properties = event.properties || {};
+            const fallbackId = `${event.event}:${properties.time}:${properties.distinct_id || ""}`;
+            return {
+              updateOne: {
+                filter: {
                   projectId,
                   eventId: properties.$insert_id || fallbackId,
-                  event: event.event || "unknown",
-                  properties,
-                  syncedAt: new Date(),
                 },
+                update: {
+                  $set: {
+                    projectId,
+                    eventId: properties.$insert_id || fallbackId,
+                    event: event.event || "unknown",
+                    properties,
+                    syncedAt: new Date(),
+                  },
+                },
+                upsert: true,
               },
-              upsert: true,
-            },
-          };
-        }),
-        { ordered: false },
-      );
+            };
+          }),
+          { ordered: false },
+        );
+        if (events.length > batchSize) {
+          progress(
+            `Mixpanel: upserted ${Math.min(offset + batch.length, events.length).toLocaleString()} / ${events.length.toLocaleString()} events`,
+          );
+        }
+      }
     }
     await db.collection("sync_state").updateOne(
       { source: "mixpanel" },

@@ -33,6 +33,5 @@ export const seoConfig = {
   mongoDatabase: process.env.SEO_MONGODB_DATABASE || "venetia_seo",
   markets: [
     { code: "GB", locationCode: 2826, languageCode: "en" },
-    { code: "US", locationCode: 2840, languageCode: "en" },
   ],
 };

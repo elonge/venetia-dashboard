@@ -10,6 +10,10 @@ export type SerpResult = {
   domain: string; url: string; title: string; description: string; resultType: string;
 };
 
+export type SerpTaskFailure = {
+  query: string; market: string; device: string; error: string;
+};
+
 export type RepoPage = {
   route: string; source: string; hasMetadata: boolean; hasCanonical: boolean;
   hasStructuredData: boolean; title?: string; description?: string; headings: string[];
@@ -38,7 +42,11 @@ export type EvidencePackage = {
   schemaVersion: 2; generatedAt: string; period: Period; sources: Record<string, string>;
   dataQuality: string[];
   searchConsole: { current: SearchRow[]; comparison: SearchRow[] };
-  serp: { current: SerpResult[]; lastSuccessfulSnapshot?: string };
+  serp: {
+    current: SerpResult[];
+    lastSuccessfulSnapshot?: string;
+    pendingTasks?: SerpTaskFailure[];
+  };
   repository: { pages: RepoPage[] };
   production: { checkedAt: string; pages: ProductionPage[] };
   git: { changes: GitChange[] };

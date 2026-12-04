@@ -64,6 +64,7 @@ ${quality}
 - Production checks: ${evidence.production.pages.length}
 - Git changes: ${evidence.git.changes.length}
 - SERP results: ${evidence.serp.current.length}
+- SERP tasks awaiting retry: ${evidence.serp.pendingTasks?.length || 0}
 - Mixpanel events stored: ${evidence.mixpanel.totalStoredEvents?.toLocaleString() || "unavailable"}
 `;
 }
