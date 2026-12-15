@@ -1,9 +1,9 @@
 import { Metadata } from "next";
 
 const PAGE_URL = "https://www.thevenetiaproject.com/the-mosquito-bowl-true-story";
-const PAGE_TITLE = "The Mosquito Bowl True Story: Fact vs. Fiction";
+const PAGE_TITLE = "The Mosquito Bowl True Story: Who Dies, Who Survives & Fact vs. Fiction";
 const PAGE_DESCRIPTION =
-  "Is Netflix's The Mosquito Bowl a true story? Fact-check the real 1944 Guadalcanal game, its 0-0 score, the four Marines, Tarawa, Okinawa, and the film's biggest changes.";
+  "Who dies in Netflix's The Mosquito Bowl? Fact-check the true story: Tony Butkovich, Bob Bauman, Dave Schreiner, George Murphy, John McLaughry's survival, the buried dog tags, and 1944 game.";
 const IMAGE_URL =
   "https://www.thevenetiaproject.com/mosquito-bowl/mosquito-bowl-guadalcanal-illustration.png";
 
@@ -12,11 +12,13 @@ export const metadata: Metadata = {
   description: PAGE_DESCRIPTION,
   keywords: [
     "The Mosquito Bowl true story",
+    "who dies in The Mosquito Bowl",
+    "The Mosquito Bowl who survived",
     "The Mosquito Bowl fact vs fiction",
     "Mosquito Bowl movie accuracy",
-    "Mosquito Bowl Guadalcanal",
-    "Mosquito Bowl 1944",
-    "Mosquito Bowl real players",
+    "Mosquito Bowl dog tags buried",
+    "George Murphy Okinawa",
+    "Mosquito Bowl Guadalcanal 1944",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
@@ -44,12 +46,12 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "The Mosquito Bowl True Story: Complete Fact vs. Fiction Guide",
+  headline: "The Mosquito Bowl True Story: Who Dies, Who Survives & Complete Fact vs. Fiction Guide",
   description: PAGE_DESCRIPTION,
   mainEntityOfPage: PAGE_URL,
   image: IMAGE_URL,
   datePublished: "2026-12-12",
-  dateModified: "2026-12-12",
+  dateModified: "2026-12-15",
   author: { "@type": "Organization", name: "The Venetia Project" },
   publisher: { "@type": "Organization", name: "The Venetia Project" },
 };
@@ -83,6 +85,14 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "Yes. The Christmas Eve 1944 football game on Guadalcanal, the four central Marines, and their service at Okinawa are real. The film compresses their timelines, places them together at battles they did not all fight, and invents private scenes and a shared college rivalry.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Who dies in The Mosquito Bowl, and who survives?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No, they do not all die, but three of the four main Marines—and 15 of the 65 players overall—were killed at Okinawa in 1945. Tony Butkovich died on April 18, 1945; supporting player George Murphy was killed at Sugar Loaf Hill in May 1945; Bob Bauman was killed on June 6, 1945; and Dave Schreiner died of wounds on June 21, 1945. John McLaughry was the only one of the four leads to survive the war, living until 2007 (age 90).",
       },
     },
     {
@@ -147,6 +157,14 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "Yes. McLaughry survived Okinawa, returned home, raised a family, painted, and coached college football. He died in 2007 at age 90.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Did John McLaughry really bury his friends' dog tags?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No documented historical record confirms that John McLaughry ceremonially buried his friends' dog tags after Okinawa. While he survived and carried the memory of his fallen teammates home, the scene should be treated as unverified or symbolic rather than established fact.",
       },
     },
     {

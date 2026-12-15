@@ -92,6 +92,7 @@ function HistoricalDivider({ icon = "nib" }: { icon?: "nib" | "flourish" | "ink"
 
 const SECTIONS = [
   { id: "true-story", title: "Is It a True Story?" },
+  { id: "who-dies", title: "Who Dies & Who Survives" },
   { id: "real-game", title: "The Real 1944 Game" },
   { id: "score", title: "The Final Score" },
   { id: "four-marines", title: "The Four Marines" },
@@ -100,6 +101,7 @@ const SECTIONS = [
   { id: "tarawa", title: "The Tarawa Sequence" },
   { id: "okinawa-deaths", title: "Deaths at Okinawa" },
   { id: "mclaughry", title: "McLaughry's Survival" },
+  { id: "dog-tags", title: "Buried Dog Tags" },
   { id: "casualties", title: "15 of 65 Killed" },
   { id: "name", title: "The Name" },
 ];
@@ -184,7 +186,7 @@ export default function MosquitoBowlTrueStoryPage() {
                     Is Netflix&apos;s <span className="italic">The Mosquito Bowl</span> a True Story? Fact vs. Fiction
                   </h1>
                   <p className="font-serif text-xl italic text-navy/80">
-                    The real Guadalcanal football game, the four Marines, and what the movie changes about Tarawa and Okinawa.
+                    Who dies, who survives, the real 1944 Guadalcanal football game, and what Netflix&apos;s movie changes about Tarawa and Okinawa.
                   </p>
                   <div className="mt-5 border-l-2 border-accent-brown bg-stone-100/90 p-4 text-sm text-navy/85 not-italic">
                     <span className="font-bold text-navy">Spoiler warning:</span>{" "}
@@ -224,6 +226,77 @@ export default function MosquitoBowlTrueStoryPage() {
                   </p>
                 </div>
                 <BooksCard placement="intro" variant="inline" />
+              </section>
+
+              <HistoricalDivider icon="flourish" />
+
+              <section id="who-dies" className="scroll-mt-20">
+                <QuestionHeading>Who Dies in The Mosquito Bowl — and Who Survives?</QuestionHeading>
+                <Verdict
+                  answer="Three of the four main Marines—and 15 of the 65 players overall—died at Okinawa. Only John McLaughry survived among the movie's four leads."
+                  tone="mixed"
+                >
+                  They do <strong>not</strong> all die, but the losses among the central players are devastating. Tony Butkovich, Bob Bauman, Dave Schreiner, and supporting player George Murphy were all killed during the Battle of Okinawa between April and June 1945. John McLaughry was the sole survivor among the film&apos;s four leads and lived until 2007.
+                </Verdict>
+
+                <div className="not-prose my-6 overflow-x-auto rounded-sm border border-stone-200 bg-white/80 shadow-sm">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-stone-200 bg-stone-100/90 text-[11px] font-black uppercase tracking-[0.14em] text-navy">
+                        <th className="px-4 py-3">Real Marine (Actor)</th>
+                        <th className="px-4 py-3">Regiment &amp; College</th>
+                        <th className="px-4 py-3">Fate</th>
+                        <th className="px-4 py-3">Date &amp; Details</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-200/70 text-slate">
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">
+                          Tony Butkovich <span className="font-normal text-stone-500">(Ray Nicholson)</span>
+                        </td>
+                        <td className="px-4 py-3">29th Marines · Purdue</td>
+                        <td className="px-4 py-3 font-bold text-accent-brown">Killed in action</td>
+                        <td className="px-4 py-3">April 18, 1945 at Okinawa</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">
+                          George Murphy <span className="font-normal text-stone-500">(Brent Comer)</span>
+                        </td>
+                        <td className="px-4 py-3">29th Marines · Notre Dame</td>
+                        <td className="px-4 py-3 font-bold text-accent-brown">Killed in action</td>
+                        <td className="px-4 py-3">May 1945 at Sugar Loaf Hill, Okinawa</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">
+                          Bob Bauman <span className="font-normal text-stone-500">(Bill Skarsgård)</span>
+                        </td>
+                        <td className="px-4 py-3">4th Marines · Wisconsin</td>
+                        <td className="px-4 py-3 font-bold text-accent-brown">Killed in action</td>
+                        <td className="px-4 py-3">June 6, 1945 at Okinawa</td>
+                      </tr>
+                      <tr>
+                        <td className="px-4 py-3 font-semibold text-navy">
+                          Dave Schreiner <span className="font-normal text-stone-500">(Tom Francis)</span>
+                        </td>
+                        <td className="px-4 py-3">4th Marines · Wisconsin</td>
+                        <td className="px-4 py-3 font-bold text-accent-brown">Died of wounds</td>
+                        <td className="px-4 py-3">Wounded June 20; died June 21, 1945 at Okinawa</td>
+                      </tr>
+                      <tr className="bg-accent-green/5">
+                        <td className="px-4 py-3 font-semibold text-navy">
+                          John McLaughry <span className="font-normal text-stone-500">(Nicholas Galitzine)</span>
+                        </td>
+                        <td className="px-4 py-3">4th Marines · Brown / NY Giants</td>
+                        <td className="px-4 py-3 font-bold text-accent-green">Survived</td>
+                        <td className="px-4 py-3">Returned home, coached college football; died in 2007 (age 90)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p>
+                  Across the full roster of <strong>65 Marines</strong> who played in the Christmas Eve 1944 game, <strong>15 were killed</strong> at Okinawa (some counts say 14 of 64) and roughly 20 more were wounded. Unlike the movie&apos;s compressed climax, Butkovich, Murphy, Bauman, and Schreiner died weeks apart in separate actions across the Okinawa campaign.
+                </p>
               </section>
 
               <HistoricalDivider icon="ink" />
@@ -321,7 +394,19 @@ export default function MosquitoBowlTrueStoryPage() {
                   McLaughry survived Okinawa, reunited with his wife, raised three children, continued painting, and coached football at Amherst, Union, and Brown. He died in 2007 at age 90.
                 </Verdict>
                 <p>
-                  The film&apos;s image of McLaughry carrying the memory of the other men is consistent with his role as the survivor. Specific private gestures created for the ending—including any ceremonial burial of his friends&apos; dog tags—should be understood as symbolism, not documented history.
+                  The film&apos;s portrayal of McLaughry carrying the memory of the other men for the rest of his life reflects his real post-war role as the survivor who lived long enough to tell their story.
+                </p>
+              </section>
+
+              <HistoricalDivider icon="flourish" />
+
+              <section id="dog-tags" className="scroll-mt-20">
+                <QuestionHeading>Did John McLaughry Really Bury the Dog Tags?</QuestionHeading>
+                <Verdict answer="Unverified—no documented historical record confirms it." tone="mixed">
+                  No documented historical record confirms that John McLaughry ceremonially buried his friends&apos; dog tags (including Tony Butkovich&apos;s). The scene should be treated as unverified or symbolic rather than established fact.
+                </Verdict>
+                <p>
+                  In real life, Butkovich, Bauman, and Schreiner died weeks apart in separate units and separate phases of the Battle of Okinawa—between April 18 and June 21, 1945. While McLaughry carried the memory of his fallen friends for the rest of his life, the ceremonial dog-tag burial at the film&apos;s ending has no documented confirmation and is best read as a symbolic tribute rather than a verified chronicle.
                 </p>
               </section>
 
@@ -389,7 +474,7 @@ export default function MosquitoBowlTrueStoryPage() {
                   </a>
                 </li>
               </ul>
-              <p className="mt-6 text-xs text-stone-500">Published and fact-checked December 12, 2026.</p>
+              <p className="mt-6 text-xs text-stone-500">Published December 12, 2026 • Updated December 15, 2026.</p>
             </section>
 
             <footer className="mt-16 border-t border-stone-200 pt-8 text-center md:mt-20 md:pt-10 md:text-left">

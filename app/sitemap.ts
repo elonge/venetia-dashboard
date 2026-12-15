@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/the-mosquito-bowl-true-story`,
-      lastModified: new Date('2026-12-12'),
+      lastModified: new Date('2026-12-15'),
     },
     {
       url: `${baseUrl}/franz-von-papen`,
