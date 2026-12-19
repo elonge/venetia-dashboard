@@ -160,9 +160,12 @@ export default function JaneCummingTrueStoryPage() {
                     <BookOpen size={14} aria-hidden="true" />
                     <span>Historical Guide • Archive Case Study</span>
                   </div>
-                  <h1 className="mb-6 font-serif text-4xl font-bold text-navy md:text-5xl">
-                    <em>The Education of Jane Cumming - </em> True Story: What Happened Next?
-                  </h1>
+                <h1 className="mb-6 font-serif text-4xl font-bold text-navy md:text-5xl">
+                  <em>The Education of Jane Cumming</em>
+                  <span className="mt-2 block text-3xl font-normal md:text-4xl">
+                    True Story: What Happened Next?
+                  </span>
+                </h1>
                   <p className="font-serif text-xl italic text-navy/80">
                     The decade-long court fight, the lives Jane Pirie, Marianne Woods and Jane Cumming led afterward, and the assumptions behind the testimony.
                   </p>
