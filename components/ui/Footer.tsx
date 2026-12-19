@@ -47,6 +47,7 @@ const baseColumns: FooterColumn[] = [
       { href: '/franz-von-papen', label: 'Franz von Papen' },
       { href: '/sisi', label: 'Empress Elisabeth (Sisi)' },
       { href: '/the-mosquito-bowl-true-story', label: 'The Mosquito Bowl: True Story' },
+      { href: '/the-education-of-jane-cumming-true-story', label: 'The Education of Jane Cumming' },
     ],
   },
   {

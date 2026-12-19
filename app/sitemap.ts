@@ -62,6 +62,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date('2026-12-15'),
     },
     {
+      url: `${baseUrl}/the-education-of-jane-cumming-true-story`,
+      lastModified: new Date('2026-12-19'),
+    },
+    {
       url: `${baseUrl}/franz-von-papen`,
     },
     {
