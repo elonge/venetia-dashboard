@@ -45,9 +45,21 @@ const baseColumns: FooterColumn[] = [
       { href: '/venetia-stanley-edwin-montagu-marriage', label: 'Venetia Montagu Marriage' },
       { href: '/venetia-stanley-after-1915', label: 'Venetia After 1915' },
       { href: '/franz-von-papen', label: 'Franz von Papen' },
-      { href: '/sisi', label: 'Empress Elisabeth (Sisi)' },
+    ],
+  },
+  {
+    heading: 'Real Stories',
+    links: [
+      {
+        href: '/real-stories/the-gilded-age-season-4-fact-vs-fiction',
+        label: 'The Gilded Age: Fact vs. Fiction',
+      },
+      {
+        href: '/real-stories/the-education-of-jane-cumming',
+        label: 'The Education of Jane Cumming',
+      },
+      { href: '/sisi/the-empress-fact-vs-fiction', label: 'The Empress: Fact vs. Fiction' },
       { href: '/the-mosquito-bowl-true-story', label: 'The Mosquito Bowl: True Story' },
-      { href: '/real-stories/the-education-of-jane-cumming', label: 'The Education of Jane Cumming' },
     ],
   },
   {

@@ -1,0 +1,427 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  ExternalLink,
+  Landmark,
+  List,
+} from "lucide-react";
+import BooksCard from "@/components/gilded-age/BooksCard";
+
+const SOURCE_LINK_CLASS =
+  "font-semibold text-accent-brown underline decoration-accent-brown/30 underline-offset-4 hover:text-navy";
+
+function QuestionHeading({ children, id }: { children: React.ReactNode; id: string }) {
+  return (
+    <h2
+      id={id}
+      className="scroll-mt-20 mb-4 font-serif text-[1.75rem] font-semibold leading-tight text-accent-brown md:text-[1.95rem]"
+    >
+      {children}
+    </h2>
+  );
+}
+
+function ShortAnswer({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mb-4 rounded-sm border-l-4 border-accent-green/30 bg-white/50 p-6">
+      <p className="m-0 font-bold text-navy">The Short Answer: {children}</p>
+    </div>
+  );
+}
+
+function HistoricalDivider({ icon = "flourish" }: { icon?: "flourish" | "diamond" }) {
+  const [isVisible, setIsVisible] = useState(false);
+  const dividerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (dividerRef.current) observer.observe(dividerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={dividerRef}
+      className={`flex transform items-center justify-center py-12 text-stone-900 transition-all duration-1000 ${
+        isVisible ? "translate-y-0 opacity-40" : "translate-y-4 opacity-0"
+      }`}
+      aria-hidden="true"
+    >
+      <div className="mr-4 hidden h-px w-12 bg-current opacity-50 md:block" />
+      {icon === "flourish" ? (
+        <svg width="42" height="14" viewBox="0 0 42 14" fill="none" stroke="currentColor" strokeWidth="1">
+          <path d="M21 7C26 7 28 2 33 2C38 2 41 5 41 7C41 9 38 12 33 12C28 12 26 7 21 7Z" />
+          <path d="M21 7C16 7 14 2 9 2C4 2 1 5 1 7C1 9 4 12 9 12C14 12 16 7 21 7Z" />
+          <circle cx="21" cy="7" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      ) : (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3">
+          <path d="M12 2 22 12 12 22 2 12 12 2Z" />
+          <path d="M12 6 18 12 12 18 6 12 12 6Z" />
+        </svg>
+      )}
+      <div className="ml-4 hidden h-px w-12 bg-current opacity-50 md:block" />
+    </div>
+  );
+}
+
+const SECTIONS = [
+  { id: "real-characters", title: "Who Was Real?" },
+  { id: "russells-vanderbilts", title: "Russells & Vanderbilts" },
+  { id: "presidential-dinner", title: "The Presidential Dinner" },
+  { id: "rockefeller", title: "Rockefeller" },
+  { id: "laudanum", title: "Laudanum" },
+  { id: "ladies-home-journal", title: "Ladies’ Home Journal" },
+  { id: "webster-hall", title: "Webster Hall" },
+  { id: "black-history", title: "Black History" },
+  { id: "social-rules", title: "Social Rules" },
+  { id: "changes", title: "What HBO Changed" },
+  { id: "what-happened-next", title: "What Happened Next?" },
+];
+
+const characterRows = [
+  ["Grover Cleveland", "Real person", "President from March 1885; the series places him inside its fictional social contest."],
+  ["Daniel Manning", "Real person", "Cleveland’s Treasury secretary and a New York political ally."],
+  ["John D. Rockefeller", "Real person", "Standard Oil’s dominant organizer; not a disguised member of the Russell family."],
+  ["Laura Spelman Rockefeller", "Real person", "Rockefeller’s wife, an educator and philanthropist."],
+  ["Andrew Carnegie", "Real person", "Steel industrialist and, by the mid-1880s, one of America’s best-known businessmen."],
+  ["William M. Evarts", "Real person", "Lawyer, former secretary of state and U.S. senator for New York from 1885."],
+  ["Louisa Knapp Curtis", "Real person", "The first editor of the Ladies’ Home Journal."],
+  ["Caroline and Carrie Astor", "Real people", "The society leader Mrs. Astor and her youngest daughter."],
+  ["Frances E. W. Harper", "Real person", "Writer, lecturer, abolitionist and women’s-rights advocate."],
+  ["Frederick Douglass", "Real person", "Abolitionist, author and federal officeholder."],
+  ["Bertha, George and Gladys Russell", "Fictional composites", "They echo Vanderbilt history and other robber-baron families without mapping onto one family exactly."],
+  ["Agnes, Ada, Marian and Oscar", "Fictional characters", "The van Rhijn–Brook household is invented."],
+  ["Peggy Scott and Jack Trotter", "Fictional characters", "Their lives are invented but placed among real institutions, debates and inventions."],
+];
+
+export default function GildedAgeSeason4FactVsFictionPage() {
+  const [activeId, setActiveId] = useState("");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-20% 0% -35% 0%" }
+    );
+
+    SECTIONS.forEach(({ id }) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  return (
+    <div className="relative h-full bg-page-bg">
+      <div className="mx-auto flex max-w-7xl gap-12 px-6 py-12">
+        <aside className="hidden w-64 shrink-0 lg:block">
+          <div className="sticky top-12 space-y-8">
+            <div className="flex items-center gap-2 border-b border-stone-200 pb-4 text-[10px] font-bold uppercase tracking-widest text-stone-400">
+              <List size={14} />
+              <span>Frequently Asked Questions</span>
+            </div>
+            <nav className="flex flex-col gap-4" aria-label="On this page">
+              {SECTIONS.map((section) => (
+                <button
+                  key={section.id}
+                  type="button"
+                  onClick={() => scrollTo(section.id)}
+                  className={`cursor-pointer text-left text-sm transition-all duration-300 hover:text-accent-green ${
+                    activeId === section.id
+                      ? "translate-x-1 font-bold text-accent-green"
+                      : "font-medium text-stone-500"
+                  }`}
+                >
+                  {section.title}
+                </button>
+              ))}
+            </nav>
+            <div className="space-y-3 border-t border-stone-200 pt-8">
+              <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green">
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                The Empress: Fact vs. Fiction
+              </Link>
+              <Link href="/real-stories/the-education-of-jane-cumming" className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green">
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                The Education of Jane Cumming
+              </Link>
+            </div>
+          </div>
+        </aside>
+
+        <main className="min-w-0 max-w-3xl flex-1">
+          <article className="prose prose-lg prose-headings:text-navy prose-li:text-slate prose-p:text-navy">
+            <header className="mb-12">
+              <div className="flex flex-col gap-7 md:flex-row md:items-start">
+                <div className="flex-1">
+                  <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-brown">
+                    <BookOpen size={14} aria-hidden="true" />
+                    <span>Real Stories • Historical Guide</span>
+                  </div>
+                  <h1 className="mb-6 font-serif text-4xl font-bold text-navy md:text-5xl">
+                    <em>The Gilded Age</em> Season 4
+                    <span className="mt-2 block text-3xl font-normal md:text-4xl">Fact vs. Fiction</span>
+                  </h1>
+                  <p className="font-serif text-xl italic text-navy/80">
+                    Who was real, who was invented, and what actually happened in 1880s New York.
+                  </p>
+                  <div className="mt-5 border-l-2 border-accent-brown bg-stone-100/90 p-4 text-sm text-navy/85 not-italic">
+                    <span className="font-bold text-navy">Spoiler note:</span>{" "}
+                    This guide covers Episodes 1–7. A fact-check of the finale, “Break the Glass,” will be added after it airs on 20 December 2026.
+                  </div>
+                  <p className="mt-5 text-sm text-stone-600">Published and fact-checked 19 December 2026.</p>
+                </div>
+                <figure className="not-prose w-full border-4 border-[#FDFBF7] shadow-md md:w-[150px] md:shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Grover_Cleveland_Portrait.jpg"
+                    alt="Portrait of President Grover Cleveland"
+                    width="717"
+                    height="1019"
+                    className="block h-auto w-full rounded-sm"
+                  />
+                  <figcaption className="mt-2 text-sm italic text-stone-500">
+                    Grover Cleveland, one of Season 4’s real figures.
+                  </figcaption>
+                </figure>
+              </div>
+            </header>
+
+            <div className="space-y-12">
+              <section aria-labelledby="real-characters">
+                <QuestionHeading id="real-characters">Which Characters in <em>The Gilded Age</em> Season 4 Were Real?</QuestionHeading>
+                <ShortAnswer>The politicians, industrialists, editors and activists are often real; the central households are fictional or composite.</ShortAnswer>
+                <p>
+                  Season 4 places invented families inside a crowded historical world. That makes “based on” too blunt a label: some people retain their own names, some characters borrow selected details, and others are entirely fictional.
+                </p>
+                <div className="not-prose mt-6 overflow-x-auto rounded-sm border border-stone-200 bg-white/50">
+                  <table className="w-full min-w-[660px] border-collapse text-left text-sm text-navy">
+                    <thead className="bg-navy text-white">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold">Character</th>
+                        <th className="px-4 py-3 font-semibold">Verdict</th>
+                        <th className="px-4 py-3 font-semibold">Historical basis</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {characterRows.map(([name, verdict, note]) => (
+                        <tr key={name} className="border-t border-stone-200 align-top">
+                          <td className="px-4 py-3 font-semibold">{name}</td>
+                          <td className="px-4 py-3 text-accent-brown">{verdict}</td>
+                          <td className="px-4 py-3 leading-relaxed text-navy/80">{note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  HBO’s own description calls the show a drama created by Julian Fellowes, while its historical consultant explains that its fictional stories are designed to open onto real questions of wealth, race and gender. See the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://press.wbd.com/us/media-release/hbo-releases-official-trailer-season-four-original-drama-series-gilded-age-debuting?language_content_entity=en" target="_blank" rel="noopener noreferrer">official Season 4 notes <ExternalLink className="inline" size={13} /></a>
+                  {" "}and the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/the-true-history-behind-hbos-the-gilded-age-180979415/" target="_blank" rel="noopener noreferrer">Smithsonian’s interview with historian Erica Armstrong Dunbar <ExternalLink className="inline" size={13} /></a>.
+                </p>
+                <BooksCard placement="intro" />
+              </section>
+
+              <HistoricalDivider />
+
+              <section aria-labelledby="russells-vanderbilts">
+                <QuestionHeading id="russells-vanderbilts">Are the Russells Based on the Vanderbilts?</QuestionHeading>
+                <ShortAnswer>Partly—but they are parallels, not portraits. Bertha resembles Alva Vanderbilt, while Gladys’s marriage borrows from Consuelo Vanderbilt’s much later story.</ShortAnswer>
+                <p>
+                  Like Alva Vanderbilt, Bertha is an ambitious “new money” hostess who uses architecture, spectacle and marriage to force entry into elite society. George resembles the era’s railroad magnates more broadly. No historical George Russell owned Russell Industries, and Alva’s husband William Kissam Vanderbilt was not simply George under another name.
+                </p>
+                <p>
+                  Gladys’s marriage to a duke most clearly recalls Alva’s daughter Consuelo, who married the 9th Duke of Marlborough in 1895. The show moves that echo roughly a decade earlier and changes the people, motives and outcome. It is best understood as historical inspiration rather than reenactment.
+                </p>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
+              <section aria-labelledby="presidential-dinner">
+                <QuestionHeading id="presidential-dinner">Was the Presidential Dinner Real—and Did Cleveland Clash with Railroad Barons?</QuestionHeading>
+                <ShortAnswer>Cleveland and his reform agenda were real; the struggle to control this particular dinner is the show’s invention.</ShortAnswer>
+                <p>
+                  Grover Cleveland entered the White House in March 1885 promising cleaner government. Daniel Manning really was his Treasury secretary, and William M. Evarts became a New York senator that year. But the dinner functions as a fictional arena in which Bertha and Agnes compete for social authority.
+                </p>
+                <p>
+                  Cleveland’s administration did confront railroad power. He investigated western lands granted to railroad companies and later signed the Interstate Commerce Act. The law did not arrive in 1885: Congress passed it in 1887, making railroads the first federally regulated industry. The{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.archives.gov/milestone-documents/interstate-commerce-act" target="_blank" rel="noopener noreferrer">National Archives explains the act and its limits <ExternalLink className="inline" size={13} /></a>.
+                </p>
+              </section>
+
+              <HistoricalDivider />
+
+              <section aria-labelledby="rockefeller">
+                <QuestionHeading id="rockefeller">Did John D. Rockefeller Really Face Off Against Rival Barons?</QuestionHeading>
+                <ShortAnswer>Rockefeller was real and Standard Oil was already dominant, but his encounter with George Russell is fictional.</ShortAnswer>
+                <p>
+                  By the mid-1880s Rockefeller had built Standard Oil into a trust that coordinated dozens of companies and controlled most American oil refining. Its leverage came from scale, acquisitions, pipelines and favorable railroad arrangements—not from a documented rivalry with Russell Industries.
+                </p>
+                <p>
+                  The scene works because the underlying conflict was real: railroad rates could determine which producers survived, while giant trusts increasingly challenged older ideas about competition. George lets the series personify that struggle without pretending one historical magnate supplied every detail.
+                </p>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
+              <section aria-labelledby="laudanum">
+                <QuestionHeading id="laudanum">How Realistic Is George Russell’s Laudanum Addiction?</QuestionHeading>
+                <ShortAnswer>Very plausible. Laudanum was an opium tincture widely prescribed for pain, and medically caused dependence was a recognized late-19th-century problem.</ShortAnswer>
+                <p>
+                  A doctor could credibly have given liquid opium after a serious injury. Laudanum and morphine were used for pain and many other complaints, often with far less control than modern patients expect. Addiction following treatment—sometimes called iatrogenic addiction—was common enough to attract medical debate by the 1870s and 1880s.
+                </p>
+                <p>
+                  The precise speed and symptoms of George’s decline belong to the drama. The medical danger does not. A history published by the National Center for Biotechnology Information describes the widespread prescribing of opiates after the Civil War and the resulting dependence. Read the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.ncbi.nlm.nih.gov/books/NBK64157/" target="_blank" rel="noopener noreferrer">history of opioid treatment and addiction <ExternalLink className="inline" size={13} /></a>.
+                </p>
+              </section>
+
+              <HistoricalDivider />
+
+              <section aria-labelledby="ladies-home-journal">
+                <QuestionHeading id="ladies-home-journal">Did the <em>Ladies’ Home Journal</em> Expose Society Figures?</QuestionHeading>
+                <ShortAnswer>The magazine and editor Louisa Knapp Curtis were real; its intervention in Agnes’s life is fictional.</ShortAnswer>
+                <p>
+                  Louisa Knapp Curtis first turned a women’s section in her husband’s newspaper into a popular supplement. The first independent issue appeared in December 1883, and circulation grew rapidly. Its early pages mixed household advice, fiction, fashion and material directed at women readers.
+                </p>
+                <p>
+                  Season 4 uses the young magazine to show a genuine shift: mass-circulation publishing could turn private social authority into public entertainment. The specific interview and scandal surrounding Agnes were written for the series. A retrospective published in the Journal itself records its{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://upload.wikimedia.org/wikipedia/commons/9/92/Ladies%27_Home_Journal_Vol.10_No.12_%28November%2C_1893%29.pdf#page=15" target="_blank" rel="noopener noreferrer">December 1883 launch and early growth <ExternalLink className="inline" size={13} /></a>.
+                </p>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
+              <section aria-labelledby="webster-hall">
+                <QuestionHeading id="webster-hall">Were Webster Hall and Its Scandalous Dances Real?</QuestionHeading>
+                <ShortAnswer>Yes, but the date is slippery: the surviving Webster Hall opened in 1886, while the season’s chronology draws on both 1885 and 1886.</ShortAnswer>
+                <p>
+                  Architect Charles Rentz Jr. built Webster Hall at 125 East 11th Street as a rental hall and social center. It hosted dances, meetings and political gatherings and later acquired a reputation for radical and bohemian life. Partner dances also gave young people a socially controversial degree of physical contact.
+                </p>
+                <p>
+                  Newport Mansions’ official episode guide identifies the building and notes its 1886 construction. That makes it a useful example of the show’s method: a real place used to evoke an era, even when the onscreen calendar cannot always be read day by day. Read the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.newportmansions.org/gilded-age/episode-deep-dive/season-4-episode-1-ring-the-bells/" target="_blank" rel="noopener noreferrer">Episode 1 historical deep dive <ExternalLink className="inline" size={13} /></a>.
+                </p>
+              </section>
+
+              <HistoricalDivider />
+
+              <section aria-labelledby="black-history">
+                <QuestionHeading id="black-history">Which Black Writers, Educators and Institutions Were Real?</QuestionHeading>
+                <ShortAnswer>Many were real, including Frances Ellen Watkins Harper, Frederick Douglass and T. Thomas Fortune; Peggy and her family remain fictional.</ShortAnswer>
+                <p>
+                  Frances Ellen Watkins Harper was a nationally known poet, lecturer, abolitionist and advocate for women’s rights. Frederick Douglass was among the century’s most prominent Black public figures. T. Thomas Fortune edited the <em>New York Globe</em>, later the <em>Freeman</em> and <em>New York Age</em>; Peggy’s work places a fictional reporter inside that real Black press.
+                </p>
+                <p>
+                  This distinction matters. The series does not claim Peggy delivered a lost historical speech or attended every event shown. It uses her to connect viewers with documented networks of Black education, journalism, professional life and activism that conventional society dramas often omit.
+                </p>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
+              <section aria-labelledby="social-rules">
+                <QuestionHeading id="social-rules">How Accurate Are the Courtship, Childbirth and Social Conventions?</QuestionHeading>
+                <ShortAnswer>The restrictions are historically grounded, but the series compresses a varied society into clear dramatic rules.</ShortAnswer>
+                <p>
+                  An unmarried society woman risked severe reputational consequences for sex or pregnancy, while men generally retained far more freedom. Marriage also affected property, residence and social identity, though state law, family wealth and individual settlements meant women’s legal positions were not identical.
+                </p>
+                <p>
+                  Childbirth remained dangerous, and physicians had limited tools for controlling infection, bleeding and pain. At the same time, the era was not governed by one universal etiquette manual: race, class, religion, location and family power changed what conduct was possible and how it was punished.
+                </p>
+              </section>
+
+              <HistoricalDivider />
+
+              <section aria-labelledby="changes">
+                <QuestionHeading id="changes">What Does Season 4 Change, Compress or Invent?</QuestionHeading>
+                <ShortAnswer>It inserts fictional families into real history, moves events closer together and lets invented characters participate in genuine institutions.</ShortAnswer>
+                <ul>
+                  <li><strong>The central conflict:</strong> Russell Industries, the presidential dinner rivalry and the van Rhijn household drama are fictional.</li>
+                  <li><strong>The calendar:</strong> Carrie Astor married in November 1884, while Webster Hall’s present building dates to 1886. Season 4 draws events from a wider historical window.</li>
+                  <li><strong>Jack’s mixer:</strong> Rufus M. Eastman filed a real patent for a motor-driven mixer in March 1885 and received it on 17 November. Jack is not Eastman, and his design is not a literal patent reenactment.</li>
+                  <li><strong>Peggy’s access:</strong> she is a fictional route into real Black newspapers, schools, reform movements and public debates.</li>
+                </ul>
+                <p>
+                  Eastman’s surviving specification describes a “mixer for creams, eggs, and liquors” that could use several kinds of motor. Compare it with the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://patentimages.storage.googleapis.com/53/a5/9a/75546a7cafd6b2/US330829.pdf" target="_blank" rel="noopener noreferrer">original 1885 patent <ExternalLink className="inline" size={13} /></a>.
+                </p>
+                <div className="not-prose mt-6 rounded-sm border border-stone-200 bg-stone-100/80 p-5">
+                  <div className="flex items-start gap-4">
+                    <Landmark className="mt-1 shrink-0 text-accent-brown" size={22} aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-navy/80">
+                      <strong className="text-navy">Finale check pending:</strong> the Statue of Liberty arrived in New York in June 1885 but was dedicated on 28 October 1886. The finale section will distinguish which moment the series depicts before judging its chronology.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
+              <section aria-labelledby="what-happened-next">
+                <QuestionHeading id="what-happened-next">What Happened Next in the Real Gilded Age?</QuestionHeading>
+                <ShortAnswer>Federal regulation grew, the Statue of Liberty opened, the Vanderbilts’ family drama intensified and the backlash against great trusts gathered force.</ShortAnswer>
+                <p>
+                  Cleveland presided over the Statue of Liberty dedication in October 1886 and signed the Interstate Commerce Act in 1887. The Sherman Antitrust Act followed in 1890, although Standard Oil was not broken up until 1911. Alva Vanderbilt divorced William in 1895 and that same year compelled Consuelo to marry the Duke of Marlborough.
+                </p>
+                <p>
+                  Those later events can illuminate the show’s inspirations, but they do not reveal future scripts. The fictional Russells, Scotts and van Rhijns have no historical destinies waiting to be uncovered.
+                </p>
+              </section>
+            </div>
+
+            <div className="mt-14 md:mt-16">
+              <BooksCard placement="end" />
+            </div>
+
+            <section className="mt-16 border-t border-stone-200 pt-8" aria-labelledby="sources-heading">
+              <h2 id="sources-heading" className="mb-4 font-serif text-2xl font-semibold text-navy">Sources and further reading</h2>
+              <ul className="not-prose mt-5 grid gap-3 text-sm">
+                <li><a className={SOURCE_LINK_CLASS} href="https://press.wbd.com/us/media-release/hbo-releases-official-trailer-season-four-original-drama-series-gilded-age-debuting?language_content_entity=en" target="_blank" rel="noopener noreferrer">HBO: Season 4 press notes <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.newportmansions.org/gilded-age/episode-deep-dive/" target="_blank" rel="noopener noreferrer">Newport Mansions: Season 4 episode history <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/the-true-history-behind-hbos-the-gilded-age-180979415/" target="_blank" rel="noopener noreferrer">Smithsonian: The True History Behind <em>The Gilded Age</em> <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.archives.gov/milestone-documents/interstate-commerce-act" target="_blank" rel="noopener noreferrer">National Archives: Interstate Commerce Act <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.ncbi.nlm.nih.gov/books/NBK64157/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf: history of opioid addiction treatment <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://patentimages.storage.googleapis.com/53/a5/9a/75546a7cafd6b2/US330829.pdf" target="_blank" rel="noopener noreferrer">U.S. Patent No. 330,829: Rufus M. Eastman’s mixer <ExternalLink className="inline" size={13} /></a></li>
+              </ul>
+            </section>
+
+            <footer className="mt-16 border-t border-stone-200 pt-8 text-center md:mt-20 md:pt-10 md:text-left">
+              <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-stone-400">Continue Exploring the Real Stories</h3>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+                <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="block font-bold text-navy group-hover:text-accent-green">The Empress: Fact vs. Fiction</span>
+                  <span className="text-xs text-stone-500">Netflix’s series checked against the surviving Habsburg record.</span>
+                </Link>
+                <Link href="/real-stories/the-education-of-jane-cumming" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="block font-bold text-navy group-hover:text-accent-green">The Education of Jane Cumming</span>
+                  <span className="text-xs text-stone-500">The court case and lives behind the film.</span>
+                </Link>
+              </div>
+            </footer>
+          </article>
+        </main>
+      </div>
+    </div>
+  );
+}

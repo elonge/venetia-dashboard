@@ -340,7 +340,7 @@ export default function JaneCummingTrueStoryPage() {
 
           <footer className="mt-16 border-t border-stone-200 pt-8 text-center md:mt-20 md:pt-10 md:text-left">
             <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-stone-400">Continue Exploring the Fact vs. Fiction Guides</h3>
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
               <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
                 <span className="block font-bold text-navy group-hover:text-accent-green">The Empress: Fact vs. Fiction</span>
                 <span className="text-xs text-stone-500">Netflix&apos;s series checked against the surviving Habsburg record.</span>
@@ -348,6 +348,10 @@ export default function JaneCummingTrueStoryPage() {
               <Link href="/the-mosquito-bowl-true-story" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
                 <span className="block font-bold text-navy group-hover:text-accent-green">The Mosquito Bowl: True Story</span>
                 <span className="text-xs text-stone-500">The real Marines, Guadalcanal game and Battle of Okinawa.</span>
+              </Link>
+              <Link href="/real-stories/the-gilded-age-season-4-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                <span className="block font-bold text-navy group-hover:text-accent-green">The Gilded Age: Fact vs. Fiction</span>
+                <span className="text-xs text-stone-500">The real people and history behind Season 4.</span>
               </Link>
             </div>
           </footer>
