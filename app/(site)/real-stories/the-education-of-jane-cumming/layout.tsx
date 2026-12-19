@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const PAGE_URL = "https://www.thevenetiaproject.com/the-education-of-jane-cumming-true-story";
+const PAGE_URL = "https://www.thevenetiaproject.com/real-stories/the-education-of-jane-cumming";
 const PAGE_TITLE = "The Education of Jane Cumming True Story: What Happened Next";
 const PAGE_DESCRIPTION =
   "The true story behind The Education of Jane Cumming: the court case, what happened to Jane Pirie and Marianne Woods, and the link to The Children's Hour.";
