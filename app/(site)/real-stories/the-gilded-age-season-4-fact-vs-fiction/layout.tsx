@@ -4,7 +4,7 @@ const PAGE_URL =
   "https://www.thevenetiaproject.com/real-stories/the-gilded-age-season-4-fact-vs-fiction";
 const PAGE_TITLE = "The Gilded Age Season 4: Fact vs. Fiction";
 const PAGE_DESCRIPTION =
-  "Fact vs. fiction in The Gilded Age Season 4: a sourced guide to Grover Cleveland, Rockefeller, Webster Hall, laudanum, the Vanderbilts and what HBO changed.";
+  "Fact vs. fiction in The Gilded Age Season 4: the Statue of Liberty finale, Peggy's speech, Grover Cleveland, Rockefeller, the Vanderbilts and what HBO changed.";
 const PAGE_IMAGE =
   "https://upload.wikimedia.org/wikipedia/commons/f/fa/Grover_Cleveland_Portrait.jpg";
 
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     "The Gilded Age season 4 fact vs fiction",
     "The Gilded Age season 4 true story",
     "The Gilded Age season 4 real people",
+    "The Gilded Age Statue of Liberty speech",
+    "did Peggy Scott speak at the Statue of Liberty",
     "are the Russells based on the Vanderbilts",
     "The Gilded Age historical accuracy",
   ],
@@ -43,7 +45,7 @@ const articleSchema = {
   mainEntityOfPage: PAGE_URL,
   image: PAGE_IMAGE,
   datePublished: "2026-12-19",
-  dateModified: "2026-12-19",
+  dateModified: "2026-12-21",
   author: { "@type": "Organization", name: "The Venetia Project" },
   publisher: { "@type": "Organization", name: "The Venetia Project" },
 };

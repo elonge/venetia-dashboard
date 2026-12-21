@@ -80,20 +80,21 @@ function HistoricalDivider({ icon = "flourish" }: { icon?: "flourish" | "diamond
 
 const SECTIONS = [
   { id: "real-characters", title: "Who Was Real?" },
+  { id: "finale-history", title: "The Finale" },
   { id: "russells-vanderbilts", title: "Russells & Vanderbilts" },
   { id: "presidential-dinner", title: "The Presidential Dinner" },
-  { id: "rockefeller", title: "Rockefeller" },
+  { id: "hudson-river-bridge", title: "Bridge & Rockefeller" },
   { id: "laudanum", title: "Laudanum" },
   { id: "ladies-home-journal", title: "Ladies’ Home Journal" },
   { id: "webster-hall", title: "Webster Hall" },
-  { id: "black-history", title: "Black History" },
+  { id: "peggy-speech", title: "Peggy’s Speech" },
   { id: "social-rules", title: "Social Rules" },
   { id: "changes", title: "What HBO Changed" },
   { id: "what-happened-next", title: "What Happened Next?" },
 ];
 
 const characterRows = [
-  ["Grover Cleveland", "Real person", "President from March 1885; the series places him inside its fictional social contest."],
+  ["Grover Cleveland", "Real person", "President from March 1885; he presided over the Statue of Liberty dedication in 1886."],
   ["Daniel Manning", "Real person", "Cleveland’s Treasury secretary and a New York political ally."],
   ["John D. Rockefeller", "Real person", "Standard Oil’s dominant organizer; not a disguised member of the Russell family."],
   ["Laura Spelman Rockefeller", "Real person", "Rockefeller’s wife, an educator and philanthropist."],
@@ -102,10 +103,10 @@ const characterRows = [
   ["Louisa Knapp Curtis", "Real person", "The first editor of the Ladies’ Home Journal."],
   ["Caroline and Carrie Astor", "Real people", "The society leader Mrs. Astor and her youngest daughter."],
   ["Frances E. W. Harper", "Real person", "Writer, lecturer, abolitionist and women’s-rights advocate."],
-  ["Frederick Douglass", "Real person", "Abolitionist, author and federal officeholder."],
+  ["Frederick Douglass", "Real person", "Abolitionist, author and federal officeholder—but he was in Europe during the 1886 dedication."],
   ["Bertha, George and Gladys Russell", "Fictional composites", "They echo Vanderbilt history and other robber-baron families without mapping onto one family exactly."],
   ["Agnes, Ada, Marian and Oscar", "Fictional characters", "The van Rhijn–Brook household is invented."],
-  ["Peggy Scott and Jack Trotter", "Fictional characters", "Their lives are invented but placed among real institutions, debates and inventions."],
+  ["Peggy Scott and Jack Trotter", "Fictional characters", "Their lives are invented; Peggy’s dedication speech and Jack’s invention are tied to real historical debates."],
 ];
 
 export default function GildedAgeSeason4FactVsFictionPage() {
@@ -187,9 +188,9 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                   </p>
                   <div className="mt-5 border-l-2 border-accent-brown bg-stone-100/90 p-4 text-sm text-navy/85 not-italic">
                     <span className="font-bold text-navy">Spoiler note:</span>{" "}
-                    This guide covers Episodes 1–7. A fact-check of the finale, “Break the Glass,” will be added after it airs on 20 December 2026.
+                    This guide covers all eight episodes, including the Season 4 finale, “Break the Glass.”
                   </div>
-                  <p className="mt-5 text-sm text-stone-600">Published and fact-checked 19 December 2026.</p>
+                  <p className="mt-5 text-sm text-stone-600">Published 19 December 2026. Updated and fact-checked 21 December 2026.</p>
                 </div>
                 <figure className="not-prose w-full border-4 border-[#FDFBF7] shadow-md md:w-[150px] md:shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -245,6 +246,28 @@ export default function GildedAgeSeason4FactVsFictionPage() {
 
               <HistoricalDivider />
 
+              <section aria-labelledby="finale-history">
+                <QuestionHeading id="finale-history">Was <em>The Gilded Age</em> Season 4 Finale Historically Accurate?</QuestionHeading>
+                <ShortAnswer>The Statue of Liberty dedication, President Cleveland and the ticker-tape parade were real. Peggy’s speech, the Russell–Rockefeller showdown and the characters’ part in the ceremony were invented.</ShortAnswer>
+                <p>
+                  “Break the Glass” finally fixes the season to a precise historical day: 28 October 1886, when President Grover Cleveland formally accepted <em>Liberty Enlightening the World</em> from France. New York held what the National Park Service describes as its first ticker-tape parade, more than a million people joined the celebrations, and a water parade of roughly 300 vessels passed Bedloe’s Island.
+                </p>
+                <p>
+                  The real ceremony was less photogenic than HBO’s version. Fog and rain reduced visibility to less than a quarter-mile, planned fireworks were postponed, and Bartholdi released the French flag covering the statue’s face too early. The island ceremony was attended by approximately 2,000–2,500 men. The{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/stli/learn/historyculture/liberty-island-a-chronology.htm" target="_blank" rel="noopener noreferrer">National Park Service chronology records the day’s parade, weather and restricted attendance <ExternalLink className="inline" size={13} /></a>.
+                </p>
+                <div className="not-prose mt-6 rounded-sm border border-stone-200 bg-stone-100/80 p-5">
+                  <div className="flex items-start gap-4">
+                    <Landmark className="mt-1 shrink-0 text-accent-brown" size={22} aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-navy/80">
+                      <strong className="text-navy">The season’s timeline:</strong> the statue arrived in New York in June 1885, but the finale depicts its dedication on 28 October 1886. Season 4 therefore moves across a wider span than its early episodes make obvious.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
               <section aria-labelledby="russells-vanderbilts">
                 <QuestionHeading id="russells-vanderbilts">Are the Russells Based on the Vanderbilts?</QuestionHeading>
                 <ShortAnswer>Partly—but they are parallels, not portraits. Bertha resembles Alva Vanderbilt, while Gladys’s marriage borrows from Consuelo Vanderbilt’s much later story.</ShortAnswer>
@@ -272,14 +295,18 @@ export default function GildedAgeSeason4FactVsFictionPage() {
 
               <HistoricalDivider />
 
-              <section aria-labelledby="rockefeller">
-                <QuestionHeading id="rockefeller">Did John D. Rockefeller Really Face Off Against Rival Barons?</QuestionHeading>
-                <ShortAnswer>Rockefeller was real and Standard Oil was already dominant, but his encounter with George Russell is fictional.</ShortAnswer>
+              <section aria-labelledby="hudson-river-bridge">
+                <QuestionHeading id="hudson-river-bridge">Did the Russells Really Close the Hudson River Bridge to Defeat Rockefeller?</QuestionHeading>
+                <ShortAnswer>No. Rockefeller, J. P. Morgan and Standard Oil were real, but the Russells, their bridge ownership and this business confrontation are fictional.</ShortAnswer>
                 <p>
-                  By the mid-1880s Rockefeller had built Standard Oil into a trust that coordinated dozens of companies and controlled most American oil refining. Its leverage came from scale, acquisitions, pipelines and favorable railroad arrangements—not from a documented rivalry with Russell Industries.
+                  By the mid-1880s Rockefeller had built Standard Oil into a trust that coordinated dozens of companies and controlled most American oil refining. Railroad rates and access genuinely mattered to the oil trade, but there is no record of Bertha and George Russell forcing Rockefeller to negotiate by closing a bridge. Russell Industries did not exist.
                 </p>
                 <p>
-                  The scene works because the underlying conflict was real: railroad rates could determine which producers survived, while giant trusts increasingly challenged older ideas about competition. George lets the series personify that struggle without pretending one historical magnate supplied every detail.
+                  The nearest historical echo occurred two decades earlier and much farther north. The original Hudson River railroad bridge opened at Albany in 1866. Cornelius Vanderbilt used control of connecting rail lines and access across the river during his 1867 struggle for the New York Central. The show transforms that kind of railroad leverage into an 1886 battle involving fictional bridge ownership, Morgan and Standard Oil; it should not be read as a reconstruction of one transaction.
+                </p>
+                <p>
+                  An official history hosted by the Environmental Protection Agency traces the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www3.epa.gov/region2/superfund/hudson/Resp_Summ_Files/rsbk3_03.pdf#page=70" target="_blank" rel="noopener noreferrer">Albany bridge, Vanderbilt’s 1867 takeover and the later railroad merger <ExternalLink className="inline" size={13} /></a>.
                 </p>
               </section>
 
@@ -327,14 +354,24 @@ export default function GildedAgeSeason4FactVsFictionPage() {
 
               <HistoricalDivider />
 
-              <section aria-labelledby="black-history">
-                <QuestionHeading id="black-history">Which Black Writers, Educators and Institutions Were Real?</QuestionHeading>
-                <ShortAnswer>Many were real, including Frances Ellen Watkins Harper, Frederick Douglass and T. Thomas Fortune; Peggy and her family remain fictional.</ShortAnswer>
+              <section aria-labelledby="peggy-speech">
+                <QuestionHeading id="peggy-speech">Did Peggy Scott Really Speak at the Statue of Liberty Dedication?</QuestionHeading>
+                <ShortAnswer>No. Peggy is fictional, Frederick Douglass was abroad and no comparable Black woman addressed the official ceremony—but her criticism of American liberty has strong historical foundations.</ShortAnswer>
                 <p>
-                  Frances Ellen Watkins Harper was a nationally known poet, lecturer, abolitionist and advocate for women’s rights. Frederick Douglass was among the century’s most prominent Black public figures. T. Thomas Fortune edited the <em>New York Globe</em>, later the <em>Freeman</em> and <em>New York Age</em>; Peggy’s work places a fictional reporter inside that real Black press.
+                  The invitation from Frederick Douglass and Peggy’s speech were created for the series. Douglass had sailed for Europe with his wife Helen in September 1886 and was abroad on the dedication day. The official speakers included Ferdinand de Lesseps, Senator William M. Evarts, President Cleveland and Chauncey Depew—not Peggy or Douglass. The{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/frdo/learn/kidsyouth/chronology.htm" target="_blank" rel="noopener noreferrer">National Park Service chronology dates Douglass’s trip from September 1886 to August 1887 <ExternalLink className="inline" size={13} /></a>.
                 </p>
                 <p>
-                  This distinction matters. The series does not claim Peggy delivered a lost historical speech or attended every event shown. It uses her to connect viewers with documented networks of Black education, journalism, professional life and activism that conventional society dramas often omit.
+                  The argument Peggy voices is nevertheless rooted in contemporary Black journalism. On 27 November 1886, the Black-owned <em>Cleveland Gazette</em> attacked the contradiction between a monument to liberty and racial terror in the South. The Library of Congress identifies the Gazette as a civil-rights newspaper founded in 1883; Smithsonian reconstructs its response to the statue from the surviving issue. Read the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/americans-who-saw-lady-liberty-false-idol-broken-promises-180972285/" target="_blank" rel="noopener noreferrer">history of the Gazette editorial <ExternalLink className="inline" size={13} /></a>
+                  {" "}and the{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.loc.gov/item/sn83035386/" target="_blank" rel="noopener noreferrer">Library of Congress newspaper record <ExternalLink className="inline" size={13} /></a>.
+                </p>
+                <p>
+                  Season 4’s wider Black historical world is similarly mixed. Frances Ellen Watkins Harper, Frederick Douglass and editor T. Thomas Fortune were real; Peggy and the Scott and Kirkland families are fictional pathways into documented networks of Black education, journalism, professional life and activism.
+                </p>
+                <p>
+                  Women were also largely excluded from the island ceremony. Members of the New York State Woman Suffrage Association who could not obtain tickets chartered a boat and protested from the water—another real challenge to the dedication’s language of universal freedom.
                 </p>
               </section>
 
@@ -358,31 +395,30 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                 <ShortAnswer>It inserts fictional families into real history, moves events closer together and lets invented characters participate in genuine institutions.</ShortAnswer>
                 <ul>
                   <li><strong>The central conflict:</strong> Russell Industries, the presidential dinner rivalry and the van Rhijn household drama are fictional.</li>
-                  <li><strong>The calendar:</strong> Carrie Astor married in November 1884, while Webster Hall’s present building dates to 1886. Season 4 draws events from a wider historical window.</li>
+                  <li><strong>The calendar:</strong> Carrie Astor married in November 1884, while the finale reaches the Statue of Liberty dedication in October 1886. Season 4 draws events from a wider historical window.</li>
                   <li><strong>Jack’s mixer:</strong> Rufus M. Eastman filed a real patent for a motor-driven mixer in March 1885 and received it on 17 November. Jack is not Eastman, and his design is not a literal patent reenactment.</li>
-                  <li><strong>Peggy’s access:</strong> she is a fictional route into real Black newspapers, schools, reform movements and public debates.</li>
+                  <li><strong>Peggy’s speech:</strong> she is a fictional route into real Black newspapers, schools, reform movements and public debates; she did not address the 1886 dedication.</li>
+                  <li><strong>The bridge:</strong> the Russell–Morgan plan to halt Rockefeller’s exports is fictional, though railroad control really could decide industrial conflicts.</li>
                 </ul>
                 <p>
                   Eastman’s surviving specification describes a “mixer for creams, eggs, and liquors” that could use several kinds of motor. Compare it with the{" "}
                   <a className={SOURCE_LINK_CLASS} href="https://patentimages.storage.googleapis.com/53/a5/9a/75546a7cafd6b2/US330829.pdf" target="_blank" rel="noopener noreferrer">original 1885 patent <ExternalLink className="inline" size={13} /></a>.
                 </p>
-                <div className="not-prose mt-6 rounded-sm border border-stone-200 bg-stone-100/80 p-5">
-                  <div className="flex items-start gap-4">
-                    <Landmark className="mt-1 shrink-0 text-accent-brown" size={22} aria-hidden="true" />
-                    <p className="text-sm leading-relaxed text-navy/80">
-                      <strong className="text-navy">Finale check pending:</strong> the Statue of Liberty arrived in New York in June 1885 but was dedicated on 28 October 1886. The finale section will distinguish which moment the series depicts before judging its chronology.
-                    </p>
-                  </div>
-                </div>
               </section>
 
               <HistoricalDivider icon="diamond" />
 
               <section aria-labelledby="what-happened-next">
                 <QuestionHeading id="what-happened-next">What Happened Next in the Real Gilded Age?</QuestionHeading>
-                <ShortAnswer>Federal regulation grew, the Statue of Liberty opened, the Vanderbilts’ family drama intensified and the backlash against great trusts gathered force.</ShortAnswer>
+                <ShortAnswer>Federal regulation grew, Cleveland returned to the White House, Vanderbilt family drama intensified and the backlash against great trusts gathered force.</ShortAnswer>
                 <p>
-                  Cleveland presided over the Statue of Liberty dedication in October 1886 and signed the Interstate Commerce Act in 1887. The Sherman Antitrust Act followed in 1890, although Standard Oil was not broken up until 1911. Alva Vanderbilt divorced William in 1895 and that same year compelled Consuelo to marry the Duke of Marlborough.
+                  Cleveland signed the Interstate Commerce Act in February 1887, creating the first federal regulatory commission for a private industry. He lost the 1888 election despite winning the popular vote, then returned to the White House in 1893, becoming the first U.S. president to serve non-consecutive terms.
+                </p>
+                <p>
+                  The Sherman Antitrust Act followed in 1890, but it did not immediately dismantle the great trusts. Standard Oil continued expanding and was not broken up until 1911. The fictional George Russell therefore stands at the beginning of a long political struggle over railroad and corporate power, not at its conclusion.
+                </p>
+                <p>
+                  In the Vanderbilt family, Alva divorced William Kissam Vanderbilt in 1895 and compelled their daughter Consuelo to marry the Duke of Marlborough that same year. Those events illuminate Bertha and Gladys, but they do not predict the Russells’ future: the HBO family has already departed substantially from its historical inspirations.
                 </p>
                 <p>
                   Those later events can illuminate the show’s inspirations, but they do not reveal future scripts. The fictional Russells, Scotts and van Rhijns have no historical destinies waiting to be uncovered.
@@ -399,7 +435,10 @@ export default function GildedAgeSeason4FactVsFictionPage() {
               <ul className="not-prose mt-5 grid gap-3 text-sm">
                 <li><a className={SOURCE_LINK_CLASS} href="https://press.wbd.com/us/media-release/hbo-releases-official-trailer-season-four-original-drama-series-gilded-age-debuting?language_content_entity=en" target="_blank" rel="noopener noreferrer">HBO: Season 4 press notes <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.newportmansions.org/gilded-age/episode-deep-dive/" target="_blank" rel="noopener noreferrer">Newport Mansions: Season 4 episode history <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/stli/learn/historyculture/liberty-island-a-chronology.htm" target="_blank" rel="noopener noreferrer">National Park Service: Liberty Island chronology and 1886 dedication <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/frdo/learn/kidsyouth/chronology.htm" target="_blank" rel="noopener noreferrer">National Park Service: Frederick Douglass chronology <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/the-true-history-behind-hbos-the-gilded-age-180979415/" target="_blank" rel="noopener noreferrer">Smithsonian: The True History Behind <em>The Gilded Age</em> <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/americans-who-saw-lady-liberty-false-idol-broken-promises-180972285/" target="_blank" rel="noopener noreferrer">Smithsonian: Black and suffragist responses to the Statue of Liberty <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.archives.gov/milestone-documents/interstate-commerce-act" target="_blank" rel="noopener noreferrer">National Archives: Interstate Commerce Act <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.ncbi.nlm.nih.gov/books/NBK64157/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf: history of opioid addiction treatment <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://patentimages.storage.googleapis.com/53/a5/9a/75546a7cafd6b2/US330829.pdf" target="_blank" rel="noopener noreferrer">U.S. Patent No. 330,829: Rufus M. Eastman’s mixer <ExternalLink className="inline" size={13} /></a></li>
