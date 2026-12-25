@@ -91,8 +91,8 @@ function HistoricalDivider({ icon = "nib" }: { icon?: "nib" | "flourish" | "ink"
 }
 
 const SECTIONS = [
-  { id: "true-story", title: "Is It a True Story?" },
   { id: "who-dies", title: "Who Dies & Who Survives" },
+  { id: "true-story", title: "Is It a True Story?" },
   { id: "real-game", title: "The Real 1944 Game" },
   { id: "score", title: "The Final Score" },
   { id: "four-marines", title: "The Four Marines" },
@@ -211,25 +211,6 @@ export default function MosquitoBowlTrueStoryPage() {
             </header>
 
             <div className="space-y-12">
-              <section id="true-story" className="scroll-mt-20">
-                <QuestionHeading>Is The Mosquito Bowl Based on a True Story?</QuestionHeading>
-                <Verdict answer="Yes—but it combines a documented game and four real lives into one streamlined wartime journey." tone="mixed">
-                  The Mosquito Bowl really was played on Guadalcanal on Christmas Eve 1944. John McLaughry, Tony Butkovich, Bob Bauman, and Dave Schreiner were real football standouts who became Marines, and three died at Okinawa. The movie changes when and where the men met, places them together at Tarawa, and reshapes separate deaths into a single dramatic arc.
-                </Verdict>
-                <p>
-                  Peter Berg&apos;s 2026 Netflix war drama, released on November 25, adapts Buzz Bissinger&apos;s 2022 nonfiction book, <em>The Mosquito Bowl: A Game of Life and Death in World War II</em>. Its historical foundation is unusually strong; its scene-by-scene chronology is not literal.
-                </p>
-                <div className="mt-4 flex items-start gap-4 rounded-sm bg-stone-100 p-4">
-                  <Info className="mt-1 shrink-0 text-stone-400" size={20} />
-                  <p className="m-0 text-sm italic text-stone-600">
-                    Accuracy key: “true” means the central event is documented. It does not mean every line of dialogue or private moment can be verified.
-                  </p>
-                </div>
-                <BooksCard placement="intro" variant="inline" />
-              </section>
-
-              <HistoricalDivider icon="flourish" />
-
               <section id="who-dies" className="scroll-mt-20">
                 <QuestionHeading>Who Dies in The Mosquito Bowl — and Who Survives?</QuestionHeading>
                 <Verdict
@@ -297,6 +278,25 @@ export default function MosquitoBowlTrueStoryPage() {
                 <p>
                   Across the full roster of <strong>65 Marines</strong> who played in the Christmas Eve 1944 game, <strong>15 were killed</strong> at Okinawa (some counts say 14 of 64) and roughly 20 more were wounded. Unlike the movie&apos;s compressed climax, Butkovich, Murphy, Bauman, and Schreiner died weeks apart in separate actions across the Okinawa campaign.
                 </p>
+              </section>
+
+              <HistoricalDivider icon="flourish" />
+
+              <section id="true-story" className="scroll-mt-20">
+                <QuestionHeading>Is The Mosquito Bowl Based on a True Story?</QuestionHeading>
+                <Verdict answer="Yes—but it combines a documented game and four real lives into one streamlined wartime journey." tone="mixed">
+                  The Mosquito Bowl really was played on Guadalcanal on Christmas Eve 1944. John McLaughry, Tony Butkovich, Bob Bauman, and Dave Schreiner were real football standouts who became Marines, and three died at Okinawa. The movie changes when and where the men met, places them together at Tarawa, and reshapes separate deaths into a single dramatic arc.
+                </Verdict>
+                <p>
+                  Peter Berg&apos;s 2026 Netflix war drama, released on November 25, adapts Buzz Bissinger&apos;s 2022 nonfiction book, <em>The Mosquito Bowl: A Game of Life and Death in World War II</em>. Its historical foundation is unusually strong; its scene-by-scene chronology is not literal.
+                </p>
+                <div className="mt-4 flex items-start gap-4 rounded-sm bg-stone-100 p-4">
+                  <Info className="mt-1 shrink-0 text-stone-400" size={20} />
+                  <p className="m-0 text-sm italic text-stone-600">
+                    Accuracy key: “true” means the central event is documented. It does not mean every line of dialogue or private moment can be verified.
+                  </p>
+                </div>
+                <BooksCard placement="intro" variant="inline" />
               </section>
 
               <HistoricalDivider icon="ink" />

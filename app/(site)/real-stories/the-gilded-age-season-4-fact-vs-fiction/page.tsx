@@ -6,7 +6,6 @@ import {
   ArrowRight,
   BookOpen,
   ExternalLink,
-  Landmark,
   List,
 } from "lucide-react";
 import BooksCard from "@/components/gilded-age/BooksCard";
@@ -79,6 +78,7 @@ function HistoricalDivider({ icon = "flourish" }: { icon?: "flourish" | "diamond
 }
 
 const SECTIONS = [
+  { id: "season-4-year", title: "What Year Is Season 4?" },
   { id: "real-characters", title: "Who Was Real?" },
   { id: "finale-history", title: "The Finale" },
   { id: "russells-vanderbilts", title: "Russells & Vanderbilts" },
@@ -190,7 +190,7 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                     <span className="font-bold text-navy">Spoiler note:</span>{" "}
                     This guide covers all eight episodes, including the Season 4 finale, “Break the Glass.”
                   </div>
-                  <p className="mt-5 text-sm text-stone-600">Published 19 December 2026. Updated and fact-checked 21 December 2026.</p>
+                  <p className="mt-5 text-sm text-stone-600">Published 19 December 2026. Updated 25 December 2026.</p>
                 </div>
                 <figure className="not-prose w-full border-4 border-[#FDFBF7] shadow-md md:w-[150px] md:shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -209,6 +209,23 @@ export default function GildedAgeSeason4FactVsFictionPage() {
             </header>
 
             <div className="space-y-12">
+              <section aria-labelledby="season-4-year">
+                <QuestionHeading id="season-4-year">What Year Is <em>The Gilded Age</em> Season 4 Set In?</QuestionHeading>
+                <ShortAnswer>Season 4 is set in 1886. The finale, “Break the Glass,” takes place around the Statue of Liberty’s dedication on 28 October 1886.</ShortAnswer>
+                <p>
+                  Why does 1885 come up? Julian Fellowes and Sonja Warfield originally planned to set the season in late 1885. Warfield told{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.afp.com/pt/node/3858972" target="_blank" rel="noopener noreferrer">AFP <ExternalLink className="inline" size={13} /></a>{" "}
+                  that a conversation with historical consultant Erica Armstrong Dunbar persuaded them to move the story forward so they could include the unveiling.
+                </p>
+                <p>
+                  The statue itself arrived in New York in June 1885, packed in 214 crates. Workers reassembled it on Bedloe’s Island before the public ceremony the following autumn. The{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/articles/liberty.htm" target="_blank" rel="noopener noreferrer">National Park Service <ExternalLink className="inline" size={13} /></a>{" "}
+                  records both dates.
+                </p>
+              </section>
+
+              <HistoricalDivider icon="diamond" />
+
               <section aria-labelledby="real-characters">
                 <QuestionHeading id="real-characters">Which Characters in <em>The Gilded Age</em> Season 4 Were Real?</QuestionHeading>
                 <ShortAnswer>The politicians, industrialists, editors and activists are often real; the central households are fictional or composite.</ShortAnswer>
@@ -256,14 +273,6 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                   The real ceremony was less photogenic than HBO’s version. Fog and rain reduced visibility to less than a quarter-mile, planned fireworks were postponed, and Bartholdi released the French flag covering the statue’s face too early. The island ceremony was attended by approximately 2,000–2,500 men. The{" "}
                   <a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/stli/learn/historyculture/liberty-island-a-chronology.htm" target="_blank" rel="noopener noreferrer">National Park Service chronology records the day’s parade, weather and restricted attendance <ExternalLink className="inline" size={13} /></a>.
                 </p>
-                <div className="not-prose mt-6 rounded-sm border border-stone-200 bg-stone-100/80 p-5">
-                  <div className="flex items-start gap-4">
-                    <Landmark className="mt-1 shrink-0 text-accent-brown" size={22} aria-hidden="true" />
-                    <p className="text-sm leading-relaxed text-navy/80">
-                      <strong className="text-navy">The season’s timeline:</strong> the statue arrived in New York in June 1885, but the finale depicts its dedication on 28 October 1886. Season 4 therefore moves across a wider span than its early episodes make obvious.
-                    </p>
-                  </div>
-                </div>
               </section>
 
               <HistoricalDivider icon="diamond" />
@@ -342,7 +351,7 @@ export default function GildedAgeSeason4FactVsFictionPage() {
 
               <section aria-labelledby="webster-hall">
                 <QuestionHeading id="webster-hall">Were Webster Hall and Its Scandalous Dances Real?</QuestionHeading>
-                <ShortAnswer>Yes, but the date is slippery: the surviving Webster Hall opened in 1886, while the season’s chronology draws on both 1885 and 1886.</ShortAnswer>
+                <ShortAnswer>Yes. Webster Hall dates to 1886, the same year as Season 4. The wedding afterparty in the premiere is fictional.</ShortAnswer>
                 <p>
                   Architect Charles Rentz Jr. built Webster Hall at 125 East 11th Street as a rental hall and social center. It hosted dances, meetings and political gatherings and later acquired a reputation for radical and bohemian life. Partner dances also gave young people a socially controversial degree of physical contact.
                 </p>

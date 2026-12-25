@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 const PAGE_URL = "https://www.thevenetiaproject.com/edwin-montagu-precipice";
-const PAGE_TITLE = "Edwin Montagu (1879–1924): Biography, Politics & Precipice";
+const PAGE_TITLE = "Who Was Edwin Montagu? The Real Man Behind Precipice";
 const PAGE_DESCRIPTION =
   "Who was Edwin Montagu (1879–1924)? Biography of the British Liberal statesman, Secretary of State for India, Balfour Declaration critic, husband of Venetia Stanley, and real figure behind Precipice.";
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   openGraph: {
-    title: PAGE_TITLE,
+    title: "Edwin Montagu (1879–1924): Biography, Politics & Precipice",
     description: PAGE_DESCRIPTION,
     images: ["/edwin-montagu/Edwin_Samuel_Montagu.jpg"],
   },

@@ -67,7 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/real-stories/the-gilded-age-season-4-fact-vs-fiction`,
-      lastModified: new Date('2026-12-21'),
+      lastModified: new Date('2026-12-25'),
     },
     {
       url: `${baseUrl}/franz-von-papen`,

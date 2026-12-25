@@ -45,7 +45,7 @@ const articleSchema = {
   mainEntityOfPage: PAGE_URL,
   image: PAGE_IMAGE,
   datePublished: "2026-12-19",
-  dateModified: "2026-12-21",
+  dateModified: "2026-12-25",
   author: { "@type": "Organization", name: "The Venetia Project" },
   publisher: { "@type": "Organization", name: "The Venetia Project" },
 };
