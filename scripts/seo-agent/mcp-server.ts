@@ -19,17 +19,26 @@ server.registerTool("get_seo_overview", {
 }, async () => result(seoOverview(await loadEvidence())));
 
 server.registerTool("analyze_query", {
-  description: "Analyze a search query or topic cluster, including daily performance, variants, and landing-page distribution. Use it to investigate intent, page competition, gains, or declines.",
+  description: "Analyze a search query or topic cluster, including daily performance, country breakdown, variants, and landing-page distribution. Use it to investigate intent, page competition, gains, or declines.",
   inputSchema: {
     query: z.string().default("").describe("Query text or substring, for example 'venetia stanley'. Ignored when cluster is supplied."),
-    cluster: z.enum(["venetia_biography", "venetia_asquith", "venetia_edwin", "marriage_conversion", "later_life_family", "letters_archive", "edwin_biography", "edwin_politics", "precipice", "out_of_scope"]).optional(),
+    cluster: z.enum([
+      "venetia_biography", "venetia_asquith", "venetia_edwin",
+      "marriage_conversion", "later_life_family", "letters_archive",
+      "edwin_biography", "edwin_politics", "precipice",
+      "mosquito_bowl", "gilded_age", "jane_cumming", "out_of_scope",
+    ]).optional(),
+    country: z.string().optional().describe("Optional 3-letter ISO country code filter, such as 'gbr' or 'usa'."),
   }, annotations,
-}, async ({ query, cluster }) => result(analyzeQueryEvidence(await loadEvidence(), query, cluster)));
+}, async ({ query, cluster, country }) => result(analyzeQueryEvidence(await loadEvidence(), query, cluster, country)));
 
 server.registerTool("analyze_page", {
-  description: "Analyze one site page across Search Console, repository content, production verification, Git changes, and available Mixpanel engagement.",
-  inputSchema: { page: z.string().describe("Absolute URL or route such as /venetia") }, annotations,
-}, async ({ page }) => result(analyzePageEvidence(await loadEvidence(), page)));
+  description: "Analyze one site page across Search Console, repository content, production verification, GSC URL inspection, Git changes, and Mixpanel engagement.",
+  inputSchema: {
+    page: z.string().describe("Absolute URL or route such as /venetia"),
+    country: z.string().optional().describe("Optional 3-letter ISO country code filter, such as 'gbr' or 'usa'."),
+  }, annotations,
+}, async ({ page, country }) => result(analyzePageEvidence(await loadEvidence(), page, country)));
 
 server.registerTool("get_change_timeline", {
   description: "Build a unified daily search and Git-change timeline for a page. Use it to investigate whether a visibility movement followed a code or content change; temporal proximity is not proof of causation.",
@@ -41,34 +50,42 @@ server.registerTool("get_change_timeline", {
 }, async ({ page, start, end }) => result(changeTimeline(await loadEvidence(), page, start, end)));
 
 server.registerTool("get_serp", {
-  description: "Get stored Google SERP results for a query, market, and device. Returns the latest successful snapshot even if the newest collection failed.",
+  description: "Get stored Google SERP results and week-over-week rank movements for a query, market, and device. Returns the latest successful snapshot even if the newest collection failed.",
   inputSchema: {
     query: z.string(), market: z.enum(["GB", "US"]).optional(), device: z.enum(["desktop", "mobile"]).optional(),
   }, annotations,
 }, async ({ query, market, device }) => {
   const evidence = await loadEvidence();
-  const items = evidence.serp.current.filter((item) =>
-    item.query.toLowerCase().includes(query.toLowerCase()) && (!market || item.market === market) && (!device || item.device === device),
-  );
-  return result({ query, market, device, lastSuccessfulSnapshot: evidence.serp.lastSuccessfulSnapshot, results: items });
+  const matches = (item: { query: string; market: string; device: string }) =>
+    item.query.toLowerCase().includes(query.toLowerCase()) && (!market || item.market === market) && (!device || item.device === device);
+  const items = evidence.serp.current.filter(matches);
+  const movements = (evidence.serp.movements || []).filter(matches);
+  return result({ query, market, device, lastSuccessfulSnapshot: evidence.serp.lastSuccessfulSnapshot, movements, results: items });
 });
 
 server.registerTool("get_organic_engagement", {
-  description: "Get the stored Mixpanel engagement summary and attribution-coverage warning. Use it to assess whether organic landing-page engagement can be measured reliably.",
+  description: "Get the stored Mixpanel engagement summary, 28-day per-page engagement, and attribution-coverage warning.",
   inputSchema: { page: z.string().optional().describe("Optional route or URL filter") }, annotations,
 }, async ({ page }) => {
   const evidence = await loadEvidence();
-  return result({ ...evidence.mixpanel, topPages: page ? evidence.mixpanel.topPages?.filter((item) => item.page.includes(page)) : evidence.mixpanel.topPages });
+  return result({
+    ...evidence.mixpanel,
+    topPages: page ? evidence.mixpanel.topPages?.filter((item) => item.page.includes(page)) : evidence.mixpanel.topPages,
+    pageEngagement28d: page
+      ? evidence.mixpanel.pageEngagement28d?.filter((item) => item.page.includes(page))
+      : evidence.mixpanel.pageEngagement28d,
+  });
 });
 
 server.registerTool("inspect_site_content", {
-  description: "Inspect stored repository and deployed-page evidence for a route, including metadata, headings, internal links, content hash, and production result.",
+  description: "Inspect stored repository, deployed-page, and GSC URL-inspection evidence for a route, including metadata, headings, internal links, content hash, and indexing status.",
   inputSchema: { route: z.string().describe("Route such as /edwin-montagu-precipice") }, annotations,
 }, async ({ route }) => {
   const evidence = await loadEvidence();
   return result({
     repository: evidence.repository.pages.find((page) => page.route === route),
     production: evidence.production.pages.find((page) => new URL(page.url).pathname === route),
+    indexInspection: evidence.indexInspection?.pages.find((page) => new URL(page.url).pathname === route),
   });
 });
 

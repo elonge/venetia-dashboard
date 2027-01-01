@@ -9,6 +9,7 @@ import {
   List,
 } from "lucide-react";
 import BooksCard from "@/components/gilded-age/BooksCard";
+import MobileJumpNav from "@/components/real-stories/MobileJumpNav";
 
 const SOURCE_LINK_CLASS =
   "font-semibold text-accent-brown underline decoration-accent-brown/30 underline-offset-4 hover:text-navy";
@@ -81,7 +82,8 @@ const SECTIONS = [
   { id: "season-4-year", title: "What Year Is Season 4?" },
   { id: "real-characters", title: "Who Was Real?" },
   { id: "finale-history", title: "The Finale" },
-  { id: "russells-vanderbilts", title: "Russells & Vanderbilts" },
+  { id: "russells-vanderbilts", title: "Russells, Vanderbilts & Gould" },
+  { id: "agnes-van-rhijn", title: "Agnes van Rhijn" },
   { id: "presidential-dinner", title: "The Presidential Dinner" },
   { id: "hudson-river-bridge", title: "Bridge & Rockefeller" },
   { id: "laudanum", title: "Laudanum" },
@@ -91,6 +93,16 @@ const SECTIONS = [
   { id: "social-rules", title: "Social Rules" },
   { id: "changes", title: "What HBO Changed" },
   { id: "what-happened-next", title: "What Happened Next?" },
+];
+
+const MOBILE_JUMP_ITEMS = [
+  { id: "season-4-year", label: "1886" },
+  { id: "real-characters", label: "Real Characters" },
+  { id: "russells-vanderbilts", label: "The Russells" },
+  { id: "agnes-van-rhijn", label: "Agnes van Rhijn" },
+  { id: "finale-history", label: "Finale" },
+  { id: "peggy-speech", label: "Peggy" },
+  { id: "hudson-river-bridge", label: "The Bridge" },
 ];
 
 const characterRows = [
@@ -180,7 +192,7 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                     <span>Real Stories • Historical Guide</span>
                   </div>
                   <h1 className="mb-6 font-serif text-4xl font-bold text-navy md:text-5xl">
-                    <em>The Gilded Age</em> Season 4
+                    <em>The Gilded Age</em> Season 4{" "}
                     <span className="mt-2 block text-3xl font-normal md:text-4xl">Fact vs. Fiction</span>
                   </h1>
                   <p className="font-serif text-xl italic text-navy/80">
@@ -190,7 +202,7 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                     <span className="font-bold text-navy">Spoiler note:</span>{" "}
                     This guide covers all eight episodes, including the Season 4 finale, “Break the Glass.”
                   </div>
-                  <p className="mt-5 text-sm text-stone-600">Published 19 December 2026. Updated 25 December 2026.</p>
+                  <p className="mt-5 text-sm text-stone-600">Published 19 December 2026. Updated 1 January 2027.</p>
                 </div>
                 <figure className="not-prose w-full border-4 border-[#FDFBF7] shadow-md md:w-[150px] md:shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -207,6 +219,11 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                 </figure>
               </div>
             </header>
+
+            <MobileJumpNav
+              items={MOBILE_JUMP_ITEMS}
+              pageSlug="the-gilded-age-season-4-fact-vs-fiction"
+            />
 
             <div className="space-y-12">
               <section aria-labelledby="season-4-year">
@@ -278,13 +295,28 @@ export default function GildedAgeSeason4FactVsFictionPage() {
               <HistoricalDivider icon="diamond" />
 
               <section aria-labelledby="russells-vanderbilts">
-                <QuestionHeading id="russells-vanderbilts">Are the Russells Based on the Vanderbilts?</QuestionHeading>
-                <ShortAnswer>Partly—but they are parallels, not portraits. Bertha resembles Alva Vanderbilt, while Gladys’s marriage borrows from Consuelo Vanderbilt’s much later story.</ShortAnswer>
+                <QuestionHeading id="russells-vanderbilts">Are the Russells Based on the Vanderbilts—and Why Isn’t Their Name Vanderbilt?</QuestionHeading>
+                <ShortAnswer>Partly—the Russells are composites rather than portraits. Bertha echoes Alva Vanderbilt, Gladys recalls Consuelo Vanderbilt, and George draws heavily on railroad financier Jay Gould.</ShortAnswer>
                 <p>
-                  Like Alva Vanderbilt, Bertha is an ambitious “new money” hostess who uses architecture, spectacle and marriage to force entry into elite society. George resembles the era’s railroad magnates more broadly. No historical George Russell owned Russell Industries, and Alva’s husband William Kissam Vanderbilt was not simply George under another name.
+                  Like Alva Vanderbilt, Bertha is an ambitious “new money” hostess who uses architecture, spectacle and marriage to force entry into elite society. Gladys’s marriage to a British duke most clearly recalls Alva’s daughter Consuelo, who married the 9th Duke of Marlborough in 1895—an echo the series moves roughly a decade earlier while changing the people, motives and outcome.
                 </p>
                 <p>
-                  Gladys’s marriage to a duke most clearly recalls Alva’s daughter Consuelo, who married the 9th Duke of Marlborough in 1895. The show moves that echo roughly a decade earlier and changes the people, motives and outcome. It is best understood as historical inspiration rather than reenactment.
+                  George Russell, by contrast, draws much of his business persona from notorious railroad speculator{" "}
+                  <a className={SOURCE_LINK_CLASS} href="https://www.britannica.com/money/Jay-Gould" target="_blank" rel="noopener noreferrer">Jay Gould <ExternalLink className="inline" size={13} /></a>{" "}
+                  (1836–1892), who battled Cornelius Vanderbilt for the Erie Railroad and built a sprawling western rail empire. Unlike Gould—who was widely reviled in the press—the show softens George into a fiercely devoted husband and father.
+                </p>
+                <p>
+                  Why didn’t Julian Fellowes simply name the family Vanderbilt? Creating a fictional dynasty gave the writers room to combine stories from several Gilded Age fortunes, compress timelines across the 1880s and 1890s, and invent corporate or marital crises without contradicting documented Vanderbilt biographies.
+                </p>
+              </section>
+
+              <HistoricalDivider />
+
+              <section aria-labelledby="agnes-van-rhijn">
+                <QuestionHeading id="agnes-van-rhijn">Was Agnes van Rhijn Based on a Real Person?</QuestionHeading>
+                <ShortAnswer>No. Agnes van Rhijn, Ada Brook and Marian Brook are fictional characters invented to represent New York’s older Dutch-descended Knickerbocker elite.</ShortAnswer>
+                <p>
+                  Rather than portraying a single historical heiress, Agnes embodies the real “old money” families who traced their lineage to colonial New Amsterdam—circles linked to real clans such as the Livingstons, Schuylers and Astors—and who regarded newly minted industrial fortunes with suspicion. Placing a fictional Knickerbocker household directly across the street from the newly arrived Russells lets the show dramatize that real social divide alongside documented figures such as Caroline Astor.
                 </p>
               </section>
 
@@ -448,6 +480,7 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.nps.gov/frdo/learn/kidsyouth/chronology.htm" target="_blank" rel="noopener noreferrer">National Park Service: Frederick Douglass chronology <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/the-true-history-behind-hbos-the-gilded-age-180979415/" target="_blank" rel="noopener noreferrer">Smithsonian: The True History Behind <em>The Gilded Age</em> <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.smithsonianmag.com/history/americans-who-saw-lady-liberty-false-idol-broken-promises-180972285/" target="_blank" rel="noopener noreferrer">Smithsonian: Black and suffragist responses to the Statue of Liberty <ExternalLink className="inline" size={13} /></a></li>
+                <li><a className={SOURCE_LINK_CLASS} href="https://www.britannica.com/money/Jay-Gould" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica: Jay Gould <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.archives.gov/milestone-documents/interstate-commerce-act" target="_blank" rel="noopener noreferrer">National Archives: Interstate Commerce Act <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://www.ncbi.nlm.nih.gov/books/NBK64157/" target="_blank" rel="noopener noreferrer">NCBI Bookshelf: history of opioid addiction treatment <ExternalLink className="inline" size={13} /></a></li>
                 <li><a className={SOURCE_LINK_CLASS} href="https://patentimages.storage.googleapis.com/53/a5/9a/75546a7cafd6b2/US330829.pdf" target="_blank" rel="noopener noreferrer">U.S. Patent No. 330,829: Rufus M. Eastman’s mixer <ExternalLink className="inline" size={13} /></a></li>
@@ -456,14 +489,18 @@ export default function GildedAgeSeason4FactVsFictionPage() {
 
             <footer className="mt-16 border-t border-stone-200 pt-8 text-center md:mt-20 md:pt-10 md:text-left">
               <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-stone-400">Continue Exploring the Real Stories</h3>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-                <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
-                  <span className="block font-bold text-navy group-hover:text-accent-green">The Empress: Fact vs. Fiction</span>
-                  <span className="text-xs text-stone-500">Netflix’s series checked against the surviving Habsburg record.</span>
-                </Link>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
                 <Link href="/real-stories/the-education-of-jane-cumming" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
                   <span className="block font-bold text-navy group-hover:text-accent-green">The Education of Jane Cumming</span>
-                  <span className="text-xs text-stone-500">The court case and lives behind the film.</span>
+                  <span className="text-xs text-stone-500">The 1810 court case and real lives behind the film.</span>
+                </Link>
+                <Link href="/the-mosquito-bowl-true-story" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="block font-bold text-navy group-hover:text-accent-green">The Mosquito Bowl: True Story</span>
+                  <span className="text-xs text-stone-500">The real Marines, Guadalcanal game and Okinawa.</span>
+                </Link>
+                <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="block font-bold text-navy group-hover:text-accent-green">The Empress: Fact vs. Fiction</span>
+                  <span className="text-xs text-stone-500">Netflix’s series checked against the Habsburg record.</span>
                 </Link>
               </div>
             </footer>

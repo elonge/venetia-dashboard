@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, List, Scale } from "lucide-react";
 import BooksCard from "@/components/jane-cumming/BooksCard";
+import MobileJumpNav from "@/components/real-stories/MobileJumpNav";
 
 const SOURCE_LINK_CLASS =
   "font-semibold text-accent-brown underline decoration-accent-brown/30 underline-offset-4 hover:text-navy";
@@ -80,6 +81,8 @@ function HistoricalDivider({ icon = "nib" }: { icon?: "nib" | "flourish" | "ink"
 
 const SECTIONS = [
   { id: "true-story", title: "True Story?" },
+  { id: "how-much-is-true", title: "How Much Is True?" },
+  { id: "real-people", title: "Cast & Real People" },
   { id: "after-film", title: "What Happened Next?" },
   { id: "court-case", title: "The Court Case" },
   { id: "jane-pirie", title: "Jane Pirie's Later Life" },
@@ -88,6 +91,42 @@ const SECTIONS = [
   { id: "testimony", title: "Race & Testimony" },
   { id: "lovers", title: "Were They Lovers?" },
   { id: "childrens-hour", title: "The Children's Hour" },
+];
+
+const MOBILE_JUMP_ITEMS = [
+  { id: "true-story", label: "True Story" },
+  { id: "real-people", label: "Real People" },
+  { id: "court-case", label: "Court Case" },
+  { id: "jane-cumming", label: "Jane Cumming" },
+  { id: "jane-pirie", label: "Jane Pirie" },
+  { id: "marianne-woods", label: "Marianne Woods" },
+];
+
+const CAST_ROWS = [
+  {
+    actor: "Mia Tharia",
+    person: "Jane Cumming",
+    sectionId: "jane-cumming",
+    role: "Mixed Scottish-Indian pupil (born in India) whose 1810 account to her grandmother triggered the school's collapse.",
+  },
+  {
+    actor: "Flora Nicholson",
+    person: "Jane Pirie",
+    sectionId: "jane-pirie",
+    role: "Co-founder of the Drumsheugh boarding school (Nicholson also co-wrote the screenplay with director Sophie Heldman).",
+  },
+  {
+    actor: "Clare Dunne",
+    person: "Marianne Woods",
+    sectionId: "marianne-woods",
+    role: "Co-founder of the boarding school who later moved to London after the defamation trial.",
+  },
+  {
+    actor: "Fiona Shaw",
+    person: "Dame Helen Cumming Gordon",
+    sectionId: "court-case",
+    role: "Jane Cumming's aristocratic grandmother, who withdrew her granddaughter, alerted parents and fought the libel suit to appeal.",
+  },
 ];
 
 export default function JaneCummingTrueStoryPage() {
@@ -161,7 +200,7 @@ export default function JaneCummingTrueStoryPage() {
                     <span>Historical Guide • Archive Case Study</span>
                   </div>
                 <h1 className="mb-6 font-serif text-4xl font-bold text-navy md:text-5xl">
-                  <em>The Education of Jane Cumming</em>
+                  <em>The Education of Jane Cumming</em>{" "}
                   <span className="mt-2 block text-3xl font-normal md:text-4xl">
                     True Story: What Happened Next?
                   </span>
@@ -171,9 +210,9 @@ export default function JaneCummingTrueStoryPage() {
                   </p>
                   <div className="mt-5 border-l-2 border-accent-brown bg-stone-100/90 p-4 text-sm text-navy/85 not-italic">
                     <span className="font-bold text-navy">Why is this on The Venetia Project?</span>{" "}
-                    Like the letters and lives examined elsewhere on this site, the Drumsheugh case asks what happens when private relationships are reconstructed from incomplete, adversarial records. The film opens in UK and Irish cinemas on 22 January 2027; a scene-by-scene comparison will follow only after release.
+                    Like the letters and lives examined elsewhere on this site, the Drumsheugh case asks what happens when private relationships are reconstructed from incomplete, adversarial records. Directed by Sophie Heldman and co-written with Flora Nicholson, the film opens in UK and Irish cinemas on 22 January 2027; a scene-by-scene comparison will follow only after release.
                   </div>
-                  <p className="mt-5 text-sm text-stone-600">Published and fact-checked 19 December 2026.</p>
+                  <p className="mt-5 text-sm text-stone-600">Published 19 December 2026. Updated 1 January 2027.</p>
                 </div>
                 <figure className="not-prose w-full border-4 border-[#FDFBF7] shadow-md md:w-[150px] md:shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -188,6 +227,11 @@ export default function JaneCummingTrueStoryPage() {
                 </figure>
               </div>
             </header>
+
+            <MobileJumpNav
+              items={MOBILE_JUMP_ITEMS}
+              pageSlug="the-education-of-jane-cumming"
+            />
 
             <div className="space-y-12">
             <section aria-labelledby="true-story">
@@ -205,11 +249,80 @@ export default function JaneCummingTrueStoryPage() {
               <BooksCard placement="intro" />
             </section>
 
+            <HistoricalDivider icon="flourish" />
+
+            <section aria-labelledby="how-much-is-true">
+              <QuestionHeading id="how-much-is-true">How Much of <em>The Education of Jane Cumming</em> Is True?</QuestionHeading>
+              <ShortAnswer>The school, the accusation, the people and the decade-long Scottish libel trial are documented history; private conversations and motives remain unresolved.</ShortAnswer>
+              <div className="not-prose mt-5 grid gap-4 md:grid-cols-3">
+                <div className="rounded-sm border border-stone-200 bg-white/70 p-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-accent-green">Established by court records</p>
+                  <p className="text-sm leading-relaxed text-navy/85">
+                    The 1809 Drumsheugh school, Jane Cumming&apos;s 1810 report to Dame Helen Cumming Gordon, the immediate withdrawal of pupils, the split 1811–1812 judgments, the failed appeal, and the separate later lives of Pirie, Woods and Cumming.
+                  </p>
+                </div>
+                <div className="rounded-sm border border-stone-200 bg-white/70 p-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-accent-brown">Still disputed by historians</p>
+                  <p className="text-sm leading-relaxed text-navy/85">
+                    Whether Pirie and Woods&apos;s documented intimacy was sexual, how to read Jane Cumming&apos;s motives and testimony, and how heavily class, gender and racial bias weighed on each judge&apos;s vote.
+                  </p>
+                </div>
+                <div className="rounded-sm border border-stone-200 bg-white/70 p-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">Film interpretation</p>
+                  <p className="text-sm leading-relaxed text-navy/85">
+                    Dialogue, private scenes inside the school and dramatic pacing are creative reconstructions. A verified scene-by-scene comparison will be added after the 22 January 2027 UK and Irish cinema release.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <HistoricalDivider icon="nib" />
+
+            <section aria-labelledby="real-people">
+              <QuestionHeading id="real-people">The Cast and the Real Historical Figures</QuestionHeading>
+              <ShortAnswer>The four central roles in Sophie Heldman&apos;s film correspond directly to the real people named in Scotland&apos;s Court of Session papers.</ShortAnswer>
+              <div className="not-prose mt-5 overflow-x-auto rounded-sm border border-stone-200 bg-white/60">
+                <table className="w-full min-w-[540px] border-collapse text-left text-sm text-navy">
+                  <thead className="bg-navy text-white">
+                    <tr>
+                      <th className="px-4 py-3 font-semibold">Historical figure</th>
+                      <th className="px-4 py-3 font-semibold">Actor</th>
+                      <th className="px-4 py-3 font-semibold">Role in the 1810 case</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {CAST_ROWS.map((row) => (
+                      <tr key={row.person} className="border-t border-stone-200 align-top">
+                        <td className="px-4 py-3 font-semibold">
+                          <a
+                            href={`#${row.sectionId}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              scrollTo(row.sectionId);
+                            }}
+                            className={SOURCE_LINK_CLASS}
+                          >
+                            {row.person}
+                          </a>
+                        </td>
+                        <td className="px-4 py-3 text-navy/90">{row.actor}</td>
+                        <td className="px-4 py-3 leading-relaxed text-navy/80">{row.role}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-sm text-stone-600">
+                Cast credits verified against the official{" "}
+                <a className={SOURCE_LINK_CLASS} href="https://www.berlinale.de/en/2026/programme/202601323.html" target="_blank" rel="noopener noreferrer">Berlinale programme <ExternalLink className="inline" size={13} /></a>.
+              </p>
+            </section>
+
             <HistoricalDivider icon="ink" />
 
             <section aria-labelledby="after-film">
               <QuestionHeading id="after-film">What Happened After the Events Shown in the Film?</QuestionHeading>
-              <ShortAnswer>The accusation became a legal fight lasting almost a decade. The teachers ultimately won, but neither recovered the life the school had promised.</ShortAnswer>
+              <ShortAnswer>After the school collapsed in 1810, Jane Pirie and Marianne Woods fought a defamation case against Dame Helen Cumming Gordon for nearly a decade. The teachers ultimately won, but neither recovered the life the school had promised.</ShortAnswer>
               <p>
                 Early reviews explain that the film concentrates on the relationships inside the school and largely leaves the litigation to closing intertitles. Historically, Pirie and Woods brought their case in 1811. They first lost by four judges to three, then won by the same margin on review in 1812. Cumming Gordon appealed, delaying payment until the appeal was finally refused and damages were settled years later.
               </p>
@@ -237,7 +350,7 @@ export default function JaneCummingTrueStoryPage() {
 
             <section aria-labelledby="jane-pirie">
               <QuestionHeading id="jane-pirie">What Happened to Jane Pirie?</QuestionHeading>
-              <ShortAnswer>She remained in Scotland, struggled financially and never rebuilt the teaching career destroyed by the scandal.</ShortAnswer>
+              <ShortAnswer>Jane Pirie remained in Scotland, struggled financially after the scandal, and never rebuilt the teaching career destroyed by the Drumsheugh case.</ShortAnswer>
               <p>
                 Pirie stayed in Edinburgh while the case continued. She gave occasional lessons but described herself after the appeal as ruined and unable to use her talents. She later fought an unsuccessful property case involving the family flats at Gladstone&apos;s Land. After largely disappearing from the record, she died at her sister&apos;s home in Glasgow in 1833, aged 54.
               </p>
@@ -251,7 +364,7 @@ export default function JaneCummingTrueStoryPage() {
 
             <section aria-labelledby="marianne-woods">
               <QuestionHeading id="marianne-woods">What Happened to Marianne Woods?</QuestionHeading>
-              <ShortAnswer>She left Edinburgh for London and found part-time teaching work, but she and Pirie did not rebuild their school together.</ShortAnswer>
+              <ShortAnswer>Marianne Woods left Edinburgh for London and found part-time teaching work, but she and Jane Pirie never rebuilt their school together.</ShortAnswer>
               <p>
                 Woods had more success finding employment than Pirie. She moved to London and returned to teaching, though not to the independent school the two women had created in Edinburgh. The surviving record shows their shared project ending with the scandal: after the litigation, they lived separately.
               </p>
@@ -264,7 +377,7 @@ export default function JaneCummingTrueStoryPage() {
 
             <section aria-labelledby="jane-cumming">
               <QuestionHeading id="jane-cumming">What Happened to Jane Cumming?</QuestionHeading>
-              <ShortAnswer>She married schoolmaster William Tulloch in 1818 and later lived as a minister&apos;s wife; her life did not end with the trial.</ShortAnswer>
+              <ShortAnswer>Jane Cumming married Scottish schoolmaster William Tulloch in 1818 and later lived as a minister&apos;s wife; her life did not end with the trial.</ShortAnswer>
               <p>
                 Jane made no further appearances in the proceedings after giving evidence. In 1818, her grandmother arranged her marriage to William Tulloch, a schoolmaster who later became a minister. That later life matters because adaptations have often reduced Jane to the accusation while overlooking her mixed Scottish and Indian identity and her adulthood beyond the case.
               </p>
@@ -278,7 +391,7 @@ export default function JaneCummingTrueStoryPage() {
 
             <section aria-labelledby="testimony">
               <QuestionHeading id="testimony">Why Could Jane Cumming Testify—and How Did Race and Illegitimacy Shape the Case?</QuestionHeading>
-              <ShortAnswer>Her illegitimacy made her legally distant enough from her grandmother to testify; racial and colonial assumptions were then used to question how she possessed sexual knowledge.</ShortAnswer>
+              <ShortAnswer>Jane Cumming&apos;s illegitimate birth made her legally distant enough from her grandmother to testify; racial and colonial assumptions were then used to question how she possessed sexual knowledge.</ShortAnswer>
               <p>
                 The rules of evidence excluded the parties and their close family members as too interested in the outcome. One of Cumming Gordon&apos;s other granddaughters could not testify. Jane could: the judges treated her illegitimate birth as placing her outside the same formal family relationship, admitting her evidence <em>cum nota</em>—with an express warning about credibility.
               </p>
@@ -300,7 +413,7 @@ export default function JaneCummingTrueStoryPage() {
 
             <section aria-labelledby="lovers">
               <QuestionHeading id="lovers">Were Jane Pirie and Marianne Woods Really Lovers?</QuestionHeading>
-              <ShortAnswer>We cannot know. Their intimate friendship is documented; whether it was sexual remains unresolved.</ShortAnswer>
+              <ShortAnswer>Surviving records cannot prove whether Jane Pirie and Marianne Woods were lovers. Their intimate friendship is documented; whether it was sexual remains unresolved.</ShortAnswer>
               <p>
                 The two women planned a life and business together, and Pirie&apos;s surviving letters and gifts show intense attachment. But the court record was produced for adversarial litigation, not as an objective transcript of private life. The final judgment does not allow us to declare either that the accusation was true or that every part was invented.
               </p>

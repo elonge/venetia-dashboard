@@ -26,6 +26,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/sisi/timeline': 'Sisi Timeline',
   '/the-mosquito-bowl-true-story': 'The Mosquito Bowl True Story',
   '/real-stories/the-education-of-jane-cumming': 'The Education of Jane Cumming True Story',
+  '/real-stories/the-gilded-age-season-4-fact-vs-fiction': 'The Gilded Age Season 4 Fact vs Fiction',
   '/venetia': 'Venetia Biography',
   '/venetia-stanley-after-1915': 'Venetia Stanley After 1915',
   '/venetia-stanley-edwin-montagu-marriage': 'Venetia and Edwin Marriage',

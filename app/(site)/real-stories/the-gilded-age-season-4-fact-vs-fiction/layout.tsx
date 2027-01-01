@@ -4,7 +4,7 @@ const PAGE_URL =
   "https://www.thevenetiaproject.com/real-stories/the-gilded-age-season-4-fact-vs-fiction";
 const PAGE_TITLE = "The Gilded Age Season 4: Fact vs. Fiction";
 const PAGE_DESCRIPTION =
-  "Fact vs. fiction in The Gilded Age Season 4: the Statue of Liberty finale, Peggy's speech, Grover Cleveland, Rockefeller, the Vanderbilts and what HBO changed.";
+  "Set in 1886, The Gilded Age Season 4 mixes real people with fictional families. See what HBO changed, from the Russells to the Statue of Liberty finale.";
 const PAGE_IMAGE =
   "https://upload.wikimedia.org/wikipedia/commons/f/fa/Grover_Cleveland_Portrait.jpg";
 
@@ -45,7 +45,7 @@ const articleSchema = {
   mainEntityOfPage: PAGE_URL,
   image: PAGE_IMAGE,
   datePublished: "2026-12-19",
-  dateModified: "2026-12-25",
+  dateModified: "2027-01-01",
   author: { "@type": "Organization", name: "The Venetia Project" },
   publisher: { "@type": "Organization", name: "The Venetia Project" },
 };

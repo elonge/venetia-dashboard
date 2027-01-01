@@ -13,6 +13,7 @@
     "clear-chunks": "tsx scripts/clear-document-chunks.ts",
     "analytics:export:24h": "tsx --env-file=.env.local scripts/export-mixpanel-events.ts",
     "seo:collect": "tsx --env-file=.env.local scripts/seo-agent/index.ts",
+    "seo:keywords": "tsx --env-file=.env.local scripts/seo-agent/keywords.ts",
     "seo:mcp": "tsx --env-file=.env.local scripts/seo-agent/mcp-server.ts"
   },
   "dependencies": {

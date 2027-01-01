@@ -6,7 +6,8 @@ export type SearchRow = {
 };
 
 export type SerpResult = {
-  query: string; market: string; device: string; checkedAt: string; rank: number;
+  query: string; market: string; device: string; checkedAt: string;
+  rank: number; rankGroup?: number;
   domain: string; url: string; title: string; description: string; resultType: string;
 };
 
@@ -26,9 +27,40 @@ export type GitChange = {
 };
 
 export type ProductionPage = {
-  url: string; status?: number; finalUrl?: string; title?: string; canonical?: string;
-  robots?: string; h1?: string; headings?: string[]; internalLinks?: string[];
+  url: string; status?: number; finalUrl?: string; title?: string; description?: string;
+  canonical?: string; robots?: string; h1?: string; wordCount?: number;
+  headings?: string[]; internalLinks?: string[];
   structuredDataTypes?: string[]; error?: string;
+};
+
+export type UrlInspectionResult = {
+  url: string;
+  verdict?: string;
+  coverageState?: string;
+  indexingState?: string;
+  robotsTxtState?: string;
+  lastCrawlTime?: string;
+  googleCanonical?: string;
+  userCanonical?: string;
+  crawledAs?: string;
+  error?: string;
+};
+
+export type PageEngagement28d = {
+  page: string;
+  uniqueUsers: number;
+  organicUniqueUsers: number;
+  initialOrganicUniqueUsers?: number;
+  pageViews: number;
+  organicPageViews: number;
+  initialOrganicPageViews?: number;
+  avgScrollPercent: number | null;
+  reached75Pct: number | null;
+  scrollSampleSize?: number;
+  organicAvgScrollPercent?: number | null;
+  organicReached75Pct?: number | null;
+  organicScrollSampleSize?: number;
+  clicks: number;
 };
 
 export type MixpanelEvidence = {
@@ -36,6 +68,18 @@ export type MixpanelEvidence = {
   topEvents?: Array<{ event: string; count: number }>;
   topPages?: Array<{ page: string; count: number }>;
   organicAttributionAvailable?: boolean; organicEvents?: number;
+  pageEngagement28d?: PageEngagement28d[];
+};
+
+export type SerpMovement = {
+  query: string;
+  market: string;
+  device: string;
+  previousRank: number | null;
+  currentRank: number | null;
+  delta: number | null;
+  page?: string;
+  previousPage?: string;
 };
 
 export type EvidencePackage = {
@@ -46,9 +90,11 @@ export type EvidencePackage = {
     current: SerpResult[];
     lastSuccessfulSnapshot?: string;
     pendingTasks?: SerpTaskFailure[];
+    movements?: SerpMovement[];
   };
   repository: { pages: RepoPage[] };
   production: { checkedAt: string; pages: ProductionPage[] };
+  indexInspection?: { checkedAt: string; pages: UrlInspectionResult[] };
   git: { changes: GitChange[] };
   mixpanel: MixpanelEvidence;
 };

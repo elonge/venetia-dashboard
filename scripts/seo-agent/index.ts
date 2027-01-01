@@ -1,6 +1,7 @@
 import "dotenv/config";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { computeSerpMovements } from "./analytics";
 import { seoConfig } from "./config";
 import { collectGitChanges } from "./git-history";
 import { syncMixpanel } from "./mixpanel";
@@ -9,9 +10,9 @@ import { progress } from "./progress";
 import { verifyProduction } from "./production";
 import { inspectRepository } from "./repository";
 import { writeEvidence } from "./report";
-import { fetchSearchConsole } from "./search-console";
-import { fetchSerps } from "./serp";
-import type { EvidencePackage, MixpanelEvidence, SearchRow, SerpResult, SerpTaskFailure } from "./types";
+import { fetchSearchConsole, inspectUrls } from "./search-console";
+import { configuredSerpTasks, fetchSerps } from "./serp";
+import type { EvidencePackage, MixpanelEvidence, SearchRow, SerpResult, SerpTaskFailure, UrlInspectionResult } from "./types";
 
 function dateOnly(date: Date) { return date.toISOString().slice(0, 10); }
 function periods() {
@@ -67,16 +68,30 @@ async function main() {
   let lastSuccessfulSnapshot: string | undefined;
   let pendingSerpTasks: SerpTaskFailure[] = [];
   if (process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD) {
-    const retryTasks = previousEvidence?.serp.pendingTasks || [];
+    const taskKey = (item: { query: string; market: string; device: string }) =>
+      `${item.query}\u0000${item.market}\u0000${item.device}`;
+    const configuredKeys = new Set(configuredSerpTasks().map(taskKey));
+    const prevSerpKeys = new Set((previousEvidence?.serp.current || []).map(taskKey));
+    const hasMissingConfigured = [...configuredKeys].some((key) => !prevSerpKeys.has(key));
+    const prevAgeMs = previousEvidence?.generatedAt
+      ? Date.now() - Date.parse(previousEvidence.generatedAt)
+      : Infinity;
+    const priorPending = (previousEvidence?.serp.pendingTasks || []).filter((item) =>
+      configuredKeys.has(taskKey(item)),
+    );
+    // Only do a partial retry if the previous run was recent (<24h) and no new targets were added.
+    const retryTasks =
+      priorPending.length && prevAgeMs < 24 * 60 * 60 * 1000 && !hasMissingConfigured
+        ? priorPending
+        : [];
     progress(retryTasks.length
-      ? `DataForSEO: retrying ${retryTasks.length} previously failed SERPs`
-      : "DataForSEO: collecting tracked SERPs");
+      ? `DataForSEO: retrying ${retryTasks.length} recently failed SERPs`
+      : `DataForSEO: collecting ${configuredKeys.size} tracked SERPs`);
     try {
       const collection = await fetchSerps(retryTasks.length ? retryTasks : undefined);
-      const completedKeys = new Set(collection.completedTasks.map((item) => `${item.query}\u0000${item.market}\u0000${item.device}`));
-      const activeMarkets = new Set(seoConfig.markets.map((market) => market.code));
+      const completedKeys = new Set(collection.completedTasks.map(taskKey));
       const retained = (previousEvidence?.serp.current || []).filter((item) =>
-        activeMarkets.has(item.market) && !completedKeys.has(`${item.query}\u0000${item.market}\u0000${item.device}`));
+        configuredKeys.has(taskKey(item)) && !completedKeys.has(taskKey(item)));
       serpResults = [...retained, ...collection.results];
       pendingSerpTasks = collection.failedTasks;
       if (pendingSerpTasks.length) {
@@ -98,12 +113,14 @@ async function main() {
     }
   } else sources.serp = "skipped (credentials not configured)";
 
+  const serpMovements = computeSerpMovements(serpResults, previousEvidence?.serp.current || []);
+
   progress("Mixpanel: syncing delta and calculating aggregates");
   let mixpanelStatus: string;
   try { mixpanelStatus = await syncMixpanel(); }
   catch (error) { mixpanelStatus = `failed (${error instanceof Error ? error.message : "unknown error"})`; }
   sources.mixpanel = mixpanelStatus;
-  const mixpanel: MixpanelEvidence = await collectMixpanelEvidence(mixpanelStatus).catch((error) => ({
+  const mixpanel: MixpanelEvidence = await collectMixpanelEvidence(mixpanelStatus, seoConfig.lookbackDays).catch((error) => ({
     status: `aggregate failed (${error instanceof Error ? error.message : "unknown error"})`,
   }));
   if (!mixpanel.organicAttributionAvailable) dataQuality.push("Mixpanel has no recognized Google/Bing attribution properties; organic engagement cannot yet be isolated reliably.");
@@ -117,10 +134,31 @@ async function main() {
   sources.production = `checked ${productionPages.length} URLs`;
   if (productionPages.some((page) => page.error || (page.status && page.status >= 400))) dataQuality.push("One or more production verification requests failed.");
 
+  let indexInspection: EvidencePackage["indexInspection"];
+  if (process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.GOOGLE_SEARCH_CONSOLE_ENABLED === "true") {
+    const htmlUrls = productionPages
+      .map((page) => page.url)
+      .filter((url) => !url.endsWith("/robots.txt") && !url.endsWith("/sitemap.xml"));
+    progress(`Search Console: inspecting index status for ${htmlUrls.length} priority URLs`);
+    try {
+      const inspected: UrlInspectionResult[] = await inspectUrls(seoConfig.searchConsoleProperty, htmlUrls);
+      const passed = inspected.filter((item) => item.verdict === "PASS").length;
+      const errors = inspected.filter((item) => item.error).length;
+      sources.indexInspection = `inspected ${inspected.length} URLs (${passed} PASS${errors ? `, ${errors} errors` : ""})`;
+      if (errors) dataQuality.push(`GSC URL Inspection failed for ${errors} URL${errors === 1 ? "" : "s"}.`);
+      indexInspection = { checkedAt: new Date().toISOString(), pages: inspected };
+    } catch (error) {
+      sources.indexInspection = `failed (${error instanceof Error ? error.message : "unknown error"})`;
+      dataQuality.push("GSC URL Inspection collection failed.");
+    }
+  } else sources.indexInspection = "skipped (credentials not configured)";
+
   const evidence: EvidencePackage = {
     schemaVersion: 2, generatedAt: new Date().toISOString(), period, sources, dataQuality,
-    searchConsole: { current, comparison }, serp: { current: serpResults, lastSuccessfulSnapshot, pendingTasks: pendingSerpTasks },
+    searchConsole: { current, comparison },
+    serp: { current: serpResults, lastSuccessfulSnapshot, pendingTasks: pendingSerpTasks, movements: serpMovements },
     repository: { pages: repoPages }, production: { checkedAt: new Date().toISOString(), pages: productionPages },
+    indexInspection,
     git: { changes: gitChanges }, mixpanel,
   };
   progress("Output: writing immutable evidence and factual summaries");

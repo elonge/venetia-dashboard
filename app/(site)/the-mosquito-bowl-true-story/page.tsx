@@ -482,6 +482,14 @@ export default function MosquitoBowlTrueStoryPage() {
                 More Fact vs. Fiction Guides
               </h2>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+                <Link href="/real-stories/the-education-of-jane-cumming" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="font-bold text-navy group-hover:text-accent-green">The Education of Jane Cumming: True Story</span>
+                  <span className="text-xs text-stone-500">The 1810 Edinburgh libel case and real lives behind the film.</span>
+                </Link>
+                <Link href="/real-stories/the-gilded-age-season-4-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="font-bold text-navy group-hover:text-accent-green">The Gilded Age Season 4: Fact vs. Fiction</span>
+                  <span className="text-xs text-stone-500">Who was real and what HBO changed in 1886 New York.</span>
+                </Link>
                 <Link href="/precipice-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
                   <span className="font-bold text-navy group-hover:text-accent-green">Precipice by Robert Harris</span>
                   <span className="text-xs text-stone-500">The novel checked against Asquith&apos;s surviving letters.</span>

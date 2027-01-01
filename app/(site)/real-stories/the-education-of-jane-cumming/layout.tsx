@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 const PAGE_URL = "https://www.thevenetiaproject.com/real-stories/the-education-of-jane-cumming";
 const PAGE_TITLE = "The Education of Jane Cumming True Story: What Happened Next";
 const PAGE_DESCRIPTION =
-  "The true story behind The Education of Jane Cumming: the court case, what happened to Jane Pirie and Marianne Woods, and the link to The Children's Hour.";
+  "The true story behind The Education of Jane Cumming: the 1810 Edinburgh court case, what happened to Jane Cumming, Jane Pirie and Marianne Woods, and the link to The Children's Hour.";
+const PAGE_IMAGE =
+  "https://www.velato.app/shelves/the-education-of-jane-cumming/scotch-verdict.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -23,11 +25,13 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     siteName: "The Venetia Project",
+    images: [{ url: PAGE_IMAGE, width: 300, height: 450, alt: "Cover of Scotch Verdict by Lillian Faderman" }],
   },
   twitter: {
     card: "summary",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
+    images: [PAGE_IMAGE],
   },
 };
 
@@ -37,8 +41,9 @@ const articleSchema = {
   headline: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   mainEntityOfPage: PAGE_URL,
+  image: PAGE_IMAGE,
   datePublished: "2026-12-19",
-  dateModified: "2026-12-19",
+  dateModified: "2027-01-01",
   author: { "@type": "Organization", name: "The Venetia Project" },
   publisher: { "@type": "Organization", name: "The Venetia Project" },
 };
