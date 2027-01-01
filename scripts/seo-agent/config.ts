@@ -2,7 +2,7 @@ import path from "node:path";
 
 export type MarketCode = "GB" | "US";
 export type DeviceType = "desktop" | "mobile";
-export type SerpTopic = "venetia" | "mosquito_bowl" | "gilded_age" | "jane_cumming";
+export type SerpTopic = "venetia" | "mosquito_bowl" | "gilded_age" | "jane_cumming" | "age_of_innocence";
 
 export type SerpTarget = {
   query: string;
@@ -75,6 +75,18 @@ export const SERP_TARGETS: SerpTarget[] = [
   { query: "what happened to jane pirie", market: "US", devices: ["mobile"], topic: "jane_cumming" },
   { query: "what happened to marianne woods", market: "GB", devices: ["mobile"], topic: "jane_cumming" },
   { query: "what happened to marianne woods", market: "US", devices: ["mobile"], topic: "jane_cumming" },
+  // The Age of Innocence Netflix (US + GB mobile, premieres 18 Feb 2027)
+  { query: "the age of innocence netflix true story", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "the age of innocence netflix true story", market: "GB", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "is the age of innocence based on a true story", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "is the age of innocence based on a true story", market: "GB", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "was ellen olenska a real person", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "what year is the age of innocence set in", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "the age of innocence netflix", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "the age of innocence netflix", market: "GB", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "the age of innocence historical accuracy", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "the age of innocence netflix vs movie", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  { query: "the age of innocence ending explained", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
 ];
 
 function envInt(name: string, fallback: number) {

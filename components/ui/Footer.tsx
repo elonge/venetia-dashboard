@@ -51,6 +51,10 @@ const baseColumns: FooterColumn[] = [
     heading: 'Real Stories',
     links: [
       {
+        href: '/real-stories/the-age-of-innocence-true-story',
+        label: 'The Age of Innocence: Real History',
+      },
+      {
         href: '/real-stories/the-gilded-age-season-4-fact-vs-fiction',
         label: 'The Gilded Age: Fact vs. Fiction',
       },

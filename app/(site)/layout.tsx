@@ -14,6 +14,16 @@ const CHAT_MIN_WIDTH = 300;
 const CHAT_MAX_WIDTH = 1200;
 const CHAT_DEFAULT_WIDTH = 400;
 
+const CHAT_EXCLUDED_ROUTES = [
+  '/real-stories',
+  '/sisi',
+  '/the-mosquito-bowl-true-story',
+  '/franz-von-papen',
+  '/ww1-origins',
+  '/infographics',
+  '/archive_search',
+];
+
 function getPreferredChatWidth() {
   if (typeof window === 'undefined') {
     return CHAT_DEFAULT_WIDTH;
@@ -47,11 +57,9 @@ export default function SiteLayout({
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   const isHome = pathname === '/';
-  const hideChat =
-    pathname === '/archive_search' ||
-    pathname === '/franz-von-papen' ||
-    pathname === '/sisi' ||
-    pathname.startsWith('/sisi/');
+  const canShowChat = !CHAT_EXCLUDED_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
   const isWw1Origins = pathname === '/ww1-origins';
   const isFranzVonPapen = pathname === '/franz-von-papen';
   const substackUrl = process.env.NEXT_PUBLIC_SUBSTACK_URL ?? 'https://thevenetiaproject.substack.com';
@@ -66,8 +74,8 @@ export default function SiteLayout({
           ...(substackUrl ? [{ href: substackUrl, label: 'Substack' }] : []),
         ]
       : undefined;
-  const isDesktopChatOpen = !isMobile && !hideChat && showChat;
-  const isMobileChatOpen = isMobile && !hideChat && isChatOpen;
+  const isDesktopChatOpen = !isMobile && canShowChat && showChat;
+  const isMobileChatOpen = isMobile && canShowChat && isChatOpen;
 
   useEffect(() => {
     const frameId = window.requestAnimationFrame(() => {
@@ -240,7 +248,7 @@ export default function SiteLayout({
           </div>
 
           {/* Desktop Chat Sidebar */}
-          {!isMobile && !hideChat && (
+          {!isMobile && canShowChat && (
             <>
               {!isDesktopChatOpen && (
                 <button
@@ -289,7 +297,7 @@ export default function SiteLayout({
           )}
 
           {/* Mobile Chat Bottom Sheet */}
-          {isMobile && !hideChat && (
+          {isMobile && canShowChat && (
             <>
               {/* Backdrop */}
               {isMobileChatOpen && (

@@ -170,6 +170,10 @@ export default function GildedAgeSeason4FactVsFictionPage() {
               ))}
             </nav>
             <div className="space-y-3 border-t border-stone-200 pt-8">
+              <Link href="/real-stories/the-age-of-innocence-true-story" className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green">
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                The Age of Innocence: Real History
+              </Link>
               <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green">
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 The Empress: Fact vs. Fiction
@@ -316,7 +320,10 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                 <QuestionHeading id="agnes-van-rhijn">Was Agnes van Rhijn Based on a Real Person?</QuestionHeading>
                 <ShortAnswer>No. Agnes van Rhijn, Ada Brook and Marian Brook are fictional characters invented to represent New York’s older Dutch-descended Knickerbocker elite.</ShortAnswer>
                 <p>
-                  Rather than portraying a single historical heiress, Agnes embodies the real “old money” families who traced their lineage to colonial New Amsterdam—circles linked to real clans such as the Livingstons, Schuylers and Astors—and who regarded newly minted industrial fortunes with suspicion. Placing a fictional Knickerbocker household directly across the street from the newly arrived Russells lets the show dramatize that real social divide alongside documented figures such as Caroline Astor.
+                  Rather than portraying a single historical heiress, Agnes embodies the real “old money” families who traced their lineage to colonial New Amsterdam—circles linked to real clans such as the Livingstons, Schuylers and Astors—and who regarded newly minted industrial fortunes with suspicion. Placing a fictional Knickerbocker household directly across the street from the newly arrived Russells lets the show dramatize that real social divide alongside documented figures such as Caroline Astor. For the earlier 1870s chapter of that same Old New York world—when the Academy of Music still ruled society before the Metropolitan Opera opened in 1883—see{" "}
+                  <Link href="/real-stories/the-age-of-innocence-true-story" className={SOURCE_LINK_CLASS}>
+                    our historical guide to <em>The Age of Innocence</em>
+                  </Link>.
                 </p>
               </section>
 
@@ -490,6 +497,10 @@ export default function GildedAgeSeason4FactVsFictionPage() {
             <footer className="mt-16 border-t border-stone-200 pt-8 text-center md:mt-20 md:pt-10 md:text-left">
               <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-stone-400">Continue Exploring the Real Stories</h3>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+                <Link href="/real-stories/the-age-of-innocence-true-story" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
+                  <span className="block font-bold text-navy group-hover:text-accent-green">The Age of Innocence: Real History</span>
+                  <span className="text-xs text-stone-500">1870s Old New York, divorce law and the Academy of Music.</span>
+                </Link>
                 <Link href="/real-stories/the-education-of-jane-cumming" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
                   <span className="block font-bold text-navy group-hover:text-accent-green">The Education of Jane Cumming</span>
                   <span className="text-xs text-stone-500">The 1810 court case and real lives behind the film.</span>
@@ -497,10 +508,6 @@ export default function GildedAgeSeason4FactVsFictionPage() {
                 <Link href="/the-mosquito-bowl-true-story" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
                   <span className="block font-bold text-navy group-hover:text-accent-green">The Mosquito Bowl: True Story</span>
                   <span className="text-xs text-stone-500">The real Marines, Guadalcanal game and Okinawa.</span>
-                </Link>
-                <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex flex-col items-center gap-1 rounded-sm border border-stone-200 bg-stone-50 p-4 transition-colors hover:bg-stone-100 md:items-start">
-                  <span className="block font-bold text-navy group-hover:text-accent-green">The Empress: Fact vs. Fiction</span>
-                  <span className="text-xs text-stone-500">Netflix’s series checked against the Habsburg record.</span>
                 </Link>
               </div>
             </footer>

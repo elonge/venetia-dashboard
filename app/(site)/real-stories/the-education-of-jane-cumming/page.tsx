@@ -178,6 +178,10 @@ export default function JaneCummingTrueStoryPage() {
               ))}
             </nav>
             <div className="space-y-3 border-t border-stone-200 pt-8">
+              <Link href="/real-stories/the-age-of-innocence-true-story" className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green">
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                The Age of Innocence: Real History
+              </Link>
               <Link href="/sisi/the-empress-fact-vs-fiction" className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green">
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 The Empress: Fact vs. Fiction
