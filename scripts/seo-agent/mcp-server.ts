@@ -26,7 +26,7 @@ server.registerTool("analyze_query", {
       "venetia_biography", "venetia_asquith", "venetia_edwin",
       "marriage_conversion", "later_life_family", "letters_archive",
       "edwin_biography", "edwin_politics", "precipice",
-      "mosquito_bowl", "gilded_age", "jane_cumming", "age_of_innocence", "out_of_scope",
+      "mosquito_bowl", "gilded_age", "jane_cumming", "age_of_innocence", "monte_cristo", "out_of_scope",
     ]).optional(),
     country: z.string().optional().describe("Optional 3-letter ISO country code filter, such as 'gbr' or 'usa'."),
   }, annotations,

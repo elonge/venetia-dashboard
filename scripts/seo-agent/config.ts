@@ -2,7 +2,7 @@ import path from "node:path";
 
 export type MarketCode = "GB" | "US";
 export type DeviceType = "desktop" | "mobile";
-export type SerpTopic = "venetia" | "mosquito_bowl" | "gilded_age" | "jane_cumming" | "age_of_innocence";
+export type SerpTopic = "venetia" | "mosquito_bowl" | "gilded_age" | "jane_cumming" | "age_of_innocence" | "monte_cristo";
 
 export type SerpTarget = {
   query: string;
@@ -87,6 +87,21 @@ export const SERP_TARGETS: SerpTarget[] = [
   { query: "the age of innocence historical accuracy", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
   { query: "the age of innocence netflix vs movie", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
   { query: "the age of innocence ending explained", market: "US", devices: ["mobile"], topic: "age_of_innocence" },
+  // The Countess of Monte Cristo Netflix (US + GB mobile, premieres 4 Jan 2027)
+  { query: "the countess of monte cristo true story", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo true story", market: "GB", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo netflix", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo netflix", market: "GB", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo ending explained", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo ending explained", market: "GB", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo vs the book", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "does edmond die in the countess of monte cristo", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo treasure", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo amandine", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo bertuccio", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "who does mercedes end up with", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "the countess of monte cristo season 2", market: "US", devices: ["mobile"], topic: "monte_cristo" },
+  { query: "pierre picaud", market: "US", devices: ["mobile"], topic: "monte_cristo" },
 ];
 
 function envInt(name: string, fallback: number) {

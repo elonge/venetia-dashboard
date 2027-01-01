@@ -62,6 +62,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date('2026-12-15'),
     },
     {
+      url: `${baseUrl}/real-stories/the-countess-of-monte-cristo-true-story`,
+      lastModified: new Date('2027-01-01'),
+    },
+    {
       url: `${baseUrl}/real-stories/the-age-of-innocence-true-story`,
       lastModified: new Date('2027-01-01'),
     },

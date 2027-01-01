@@ -537,7 +537,18 @@ export default function TheEmpressFactVsFictionPage() {
               <h3 className="text-sm font-bold uppercase tracking-widest text-stone-400 mt-10 mb-6">
                 More Real Stories &amp; Fact vs. Fiction Guides
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                <Link
+                  href="/real-stories/the-countess-of-monte-cristo-true-story"
+                  className="p-4 bg-stone-50 rounded-sm hover:bg-stone-100 transition-colors border border-stone-200 group flex flex-col items-center md:items-start gap-1"
+                >
+                  <span className="block font-bold text-navy group-hover:text-accent-green">
+                    The Countess of Monte Cristo: True Story
+                  </span>
+                  <span className="text-xs text-stone-500 font-sans">
+                    Château d&apos;If, Pierre Picaud and what Netflix changed from Dumas.
+                  </span>
+                </Link>
                 <Link
                   href="/real-stories/the-education-of-jane-cumming"
                   className="p-4 bg-stone-50 rounded-sm hover:bg-stone-100 transition-colors border border-stone-200 group flex flex-col items-center md:items-start gap-1"

@@ -25,6 +25,7 @@ const PAGE_NAMES: Record<string, string> = {
   '/sisi/the-empress-fact-vs-fiction': 'The Empress Fact vs Fiction',
   '/sisi/timeline': 'Sisi Timeline',
   '/the-mosquito-bowl-true-story': 'The Mosquito Bowl True Story',
+  '/real-stories/the-countess-of-monte-cristo-true-story': 'The Countess of Monte Cristo True Story',
   '/real-stories/the-age-of-innocence-true-story': 'The Age of Innocence True Story',
   '/real-stories/the-education-of-jane-cumming': 'The Education of Jane Cumming True Story',
   '/real-stories/the-gilded-age-season-4-fact-vs-fiction': 'The Gilded Age Season 4 Fact vs Fiction',

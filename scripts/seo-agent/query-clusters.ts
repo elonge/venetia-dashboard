@@ -2,7 +2,7 @@ export type QueryCluster =
   | "venetia_biography" | "venetia_asquith" | "venetia_edwin"
   | "marriage_conversion" | "later_life_family" | "letters_archive"
   | "edwin_biography" | "edwin_politics" | "precipice"
-  | "mosquito_bowl" | "gilded_age" | "jane_cumming" | "age_of_innocence"
+  | "mosquito_bowl" | "gilded_age" | "jane_cumming" | "age_of_innocence" | "monte_cristo"
   | "out_of_scope";
 
 const VENETIA_CORE_CLUSTERS = new Set<QueryCluster>([
@@ -32,6 +32,7 @@ export function clusterQuery(query: string): QueryCluster {
   if (/gilded age|peggy scott|bertha russell|george russell/.test(q)) return "gilded_age";
   if (/jane cumming|jane cummins|jane pirie|marianne woods|scotch verdict/.test(q)) return "jane_cumming";
   if (/age of innocence|ellen olenska|newland archer|may welland|edith wharton|manson.mingott|mary mason jones/.test(q)) return "age_of_innocence";
+  if (/monte cristo|pierre picaud|francois picaud|françois picaud|chateau d.if|château d.if|abbe faria|abbé faria|edmond dantes|edmond dantès|mercedes herrera|mercédès herrera/.test(q)) return "monte_cristo";
   if (/precipice|robert harris/.test(q)) return "precipice";
   if (/letter|correspond|archive/.test(q) && /(asquith|venetia|stanley)/.test(q)) return "letters_archive";
   if (/marri|wedding|husband|wife|convert|jew|synagogue/.test(q) && (hasVenetia || hasEdwin)) return "marriage_conversion";

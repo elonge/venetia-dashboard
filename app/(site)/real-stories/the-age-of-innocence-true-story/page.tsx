@@ -201,6 +201,13 @@ export default function AgeOfInnocenceTrueStoryPage() {
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 The Education of Jane Cumming
               </Link>
+              <Link
+                href="/real-stories/the-countess-of-monte-cristo-true-story"
+                className="group flex items-center gap-2 text-xs font-bold text-navy transition-colors hover:text-accent-green"
+              >
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                The Countess of Monte Cristo
+              </Link>
             </div>
           </div>
         </aside>
