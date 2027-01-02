@@ -1,6 +1,11 @@
 import { tool } from "@openai/agents";
 import { z } from "zod";
-import { searchPrimaryEntries, searchSimilarChunks } from "@/lib/vector-search";
+import {
+  searchBookChunksByKeyword,
+  searchPrimaryEntries,
+  searchSimilarChunks,
+  type SearchResult,
+} from "@/lib/vector-search";
 import { getWeather } from "@/lib/weather";
 import { getAsquithVenetiaProximitySeries } from "@/lib/daily_records";
 import { getPrimarySourceCount, getGroupedPrimarySourceCount } from "@/lib/statistics";
@@ -12,6 +17,67 @@ import {
   UnformatedAnswerSchema,
   type VerifiedSourceItem,
 } from "./formatFinalAnswers";
+
+const BOOK_SOURCE_ALIASES: Array<{ pattern: RegExp; source: string }> = [
+  { pattern: /ridd?ell?/i, source: "lord_riddel_full" },
+  { pattern: /h[au]nkey|man of secrets/i, source: "maurice_hunkey_man_of_secrets_relevant_years" },
+  { pattern: /jenkins/i, source: "asquith___roy_jenkins" },
+  { pattern: /levine|naomi/i, source: "naomi_levine_full" },
+  { pattern: /stevenson|frances/i, source: "frances_stevenson_full" },
+  { pattern: /the asquiths|clifford|asquiths book/i, source: "the_asquiths_book_full" },
+  { pattern: /diana cooper|cooper/i, source: "diana_cooper_full" },
+  { pattern: /charles lister|lister/i, source: "charles_lister_letters_full" },
+  { pattern: /cynthia/i, source: "cynthia_diaries_full" },
+  { pattern: /violet/i, source: "violet_full" },
+  { pattern: /asquith.*letter|brock/i, source: "asquith_letters_full" },
+  { pattern: /venetia.*edwin|edwin.*letter/i, source: "venetia_edwin_letters" },
+  { pattern: /annual register/i, source: "the_annual_register_1914" },
+];
+
+const KNOWN_BOOK_SOURCES = new Set(BOOK_SOURCE_ALIASES.map((entry) => entry.source));
+
+function resolveBookSources(names?: string[] | null): string[] | undefined {
+  if (!names || names.length === 0) return undefined;
+  const resolved = new Set<string>();
+  for (const raw of names) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    if (KNOWN_BOOK_SOURCES.has(trimmed)) {
+      resolved.add(trimmed);
+      continue;
+    }
+    for (const entry of BOOK_SOURCE_ALIASES) {
+      if (entry.pattern.test(trimmed)) {
+        resolved.add(entry.source);
+      }
+    }
+  }
+  return resolved.size > 0 ? [...resolved] : undefined;
+}
+
+function compactChunkResults(results: SearchResult[], maxContentChars = 2000) {
+  return results.map((item) => {
+    const rawDate = item.metadata?.date;
+    const date =
+      rawDate instanceof Date
+        ? rawDate.toISOString().slice(0, 10)
+        : typeof rawDate === "string"
+          ? rawDate.slice(0, 10)
+          : undefined;
+    const content =
+      item.content.length > maxContentChars
+        ? `${item.content.slice(0, maxContentChars)}…`
+        : item.content;
+    return {
+      source: item.source || item.metadata?.source || "unknown",
+      ...(date ? { date } : {}),
+      ...(item.metadata?.author ? { author: item.metadata.author } : {}),
+      ...(item.metadata?.recipient ? { recipient: item.metadata.recipient } : {}),
+      score: Number((item.score || 0).toFixed(4)),
+      content,
+    };
+  });
+}
 
 // --- Helper Functions ---
 
@@ -163,7 +229,7 @@ export const createGetParliamentChunksTool = (
       );
 
       // Use the new source_type: 'hansard' filter directly in vector search
-      const results = await searchSimilarChunks(args.query, 10, {
+      const results = await searchSimilarChunks(args.query, 8, {
         dateRange: { start: args.start_date, end: args.end_date },
         source_type: "hansard",
       });
@@ -178,7 +244,7 @@ export const createGetParliamentChunksTool = (
       console.log(
         `🏛️ [Tool: get_parliament_chunks] Found ${results.length} relevant Hansard chunks.`
       );
-      return JSON.stringify(results);
+      return JSON.stringify(compactChunkResults(results));
     },
   });
 
@@ -204,20 +270,20 @@ export const createGetCabinetChunksTool = (
       );
 
       // Use the new source_type: 'churchill_cabinet' filter directly in vector search
-      const results = await searchSimilarChunks(args.query, 10, {
+      const results = await searchSimilarChunks(args.query, 8, {
         dateRange: { start: args.start_date, end: args.end_date },
         source_type: "churchill_cabinet",
       });
 
       if (results.length === 0) {
         console.log("🗄️ [Tool: get_cabinet_chunks] No Cabinet papers found.");
-        return JSON.stringify([]);
+        return JSON.stringify([{Message: "No Cabinet papers found on these dates and query."}]);
       }
 
       console.log(
         `🗄️ [Tool: get_cabinet_chunks] Found ${results.length} relevant chunks.`
       );
-      return JSON.stringify([{Message: "No Cabinet papers found on these dates and query."}]);
+      return JSON.stringify(compactChunkResults(results));
     },
   });
 
@@ -243,20 +309,20 @@ export const createGetNewspaperChunksTool = (
       );
 
       // Use the new source_type: 'newspaper' filter directly in vector search
-      const results = await searchSimilarChunks(args.query, 10, {
+      const results = await searchSimilarChunks(args.query, 8, {
         dateRange: { start: args.start_date, end: args.end_date },
         source_type: "newspaper",
       });
 
       if (results.length === 0) {
         console.log("🗄️ [Tool: get_newspaper_chunks] No newspapers found.");
-        return JSON.stringify([]);
+        return JSON.stringify([{Message: "No newspapers found on these dates and query."}]);
       }
 
       console.log(
         `🗄️ [Tool: get_newspaper_chunks] Found ${results.length} relevant chunks.`
       );
-      return JSON.stringify([{Message: "No newspapers found on these dates and query."}]);
+      return JSON.stringify(compactChunkResults(results));
     },
   });
 
@@ -266,7 +332,7 @@ export const createGetPersonalChunksTool = (
   tool({
     name: "get_personal_chunks_in_range",
     description:
-      "Search private letters and diaries (Asquith, Venetia, etc.) for specific content.",
+      "Search dated primary letters and diaries (Asquith, Venetia, Margot, Cynthia, Violet, Edwin Montagu) within a date range. For published memoir/diary books such as Lord Riddell, Maurice Hankey, Frances Stevenson, Diana Cooper, or Charles Lister, use get_historian_opinion with the historians/sources filter.",
     parameters: z.object({
       author: AuthorEnum.nullable().optional(),
       recipient: RecipientEnum.nullable().optional(),
@@ -283,7 +349,7 @@ export const createGetPersonalChunksTool = (
         JSON.stringify(args)
       );
 
-      const results = await searchSimilarChunks(args.query, 15, {
+      const results = await searchSimilarChunks(args.query, 10, {
         dateRange: { start: args.start_date, end: args.end_date },
         author: args.author || undefined,
         recipient: args.recipient || undefined,
@@ -302,7 +368,7 @@ export const createGetPersonalChunksTool = (
             recipient: args.recipient as string | undefined,
             textRegex: args.query, // Naive use of query as regex
           },
-          10
+          8
         );
         console.log(
           `💌 [Tool: get_personal_chunks] Found ${primaryDocs.length} docs via keyword fallback.`
@@ -310,13 +376,19 @@ export const createGetPersonalChunksTool = (
         if (primaryDocs.length === 0) {
           return JSON.stringify([{Message: "No personal correspondence found on these dates and query."}]);
         }
-        return JSON.stringify(primaryDocs);
+        return JSON.stringify(
+          primaryDocs.map((doc) => ({
+            source: doc.source,
+            date: doc.date instanceof Date ? doc.date.toISOString().slice(0, 10) : doc.date,
+            content: doc.content.length > 2000 ? `${doc.content.slice(0, 2000)}…` : doc.content,
+          }))
+        );
       }
 
       console.log(
         `💌 [Tool: get_personal_chunks] Found ${results.length} relevant chunks.`
       );
-      return JSON.stringify(results);
+      return JSON.stringify(compactChunkResults(results));
     },
   });
 
@@ -326,7 +398,7 @@ export const createGetHistorianOpinionTool = (
   tool({
     name: "get_historian_opinion",
     description:
-      "Find secondary source analysis and historian opinions on a topic.",
+      "Search secondary books and published memoirs/diaries (including Roy Jenkins, Naomi Levine, The Asquiths, Lord Riddell's War Diary, Maurice Hankey: Man of Secrets, Frances Stevenson, Diana Cooper, Charles Lister, and The Annual Register 1914). You can filter directly to specific sources via the historians parameter.",
     parameters: z.object({
       topic: z.string().describe('Topic to research, e.g. "Venetia influence"'),
       historians: z
@@ -334,28 +406,44 @@ export const createGetHistorianOpinionTool = (
         .nullable()
         .optional()
         .describe(
-          'List of historian names to filter by (e.g. "Jenkins"), or null for all.'
+          'Optional list of historians, memoirists, or source names to filter by (e.g. ["Riddell", "Hankey"], ["Jenkins"], ["Levine"], ["Stevenson"], ["Diana Cooper"], ["Charles Lister"]), or null for all.'
         ),
     }),
     execute: async (args) => {
-      onStatus?.("Checking scholarly perspectives...");
+      onStatus?.("Checking books and memoirs...");
       console.log(
-        "📚 [Tool: get_historian_opinion] Consulting historians for:",
+        "📚 [Tool: get_historian_opinion] Consulting historians/memoirs for:",
         JSON.stringify(args)
       );
 
-      const results = await searchSimilarChunks(args.topic, 10, {
-        // Filter for 'book' source type if we had it, or exclude primary
-        source_type: "book", // As per new_metadata logic
-        author: args.historians ? args.historians[0] : undefined, // Simple filter for now
-      });
-      console.log(
-        `📚 [Tool: get_historian_opinion] Found ${results.length} relevant chunks.`
-      );
-      if (results.length === 0) {
-        return JSON.stringify([{Message: "No historian opinions found on this topic."}]);
+      const resolvedSources = resolveBookSources(args.historians);
+      const [keywordHits, vectorHits] = await Promise.all([
+        resolvedSources
+          ? searchBookChunksByKeyword(args.topic, resolvedSources, 4)
+          : Promise.resolve([]),
+        searchSimilarChunks(args.topic, 8, {
+          source_type: "book",
+          source: resolvedSources && resolvedSources.length === 1 ? resolvedSources[0] : resolvedSources,
+        }),
+      ]);
+
+      const seen = new Set<string>();
+      const merged: SearchResult[] = [];
+      for (const hit of [...keywordHits, ...vectorHits]) {
+        const key = `${hit.source}:${hit.chunkIndex}:${hit.content.slice(0, 80)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        merged.push(hit);
+        if (merged.length >= 8) break;
       }
-      return JSON.stringify(results);
+
+      console.log(
+        `📚 [Tool: get_historian_opinion] Found ${merged.length} relevant chunks (keyword=${keywordHits.length}, vector=${vectorHits.length}, sources=${JSON.stringify(resolvedSources || "all")}).`
+      );
+      if (merged.length === 0) {
+        return JSON.stringify([{Message: "No historian or memoir passages found on this topic."}]);
+      }
+      return JSON.stringify(compactChunkResults(merged));
     },
   });
 

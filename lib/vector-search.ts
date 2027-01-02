@@ -329,6 +329,91 @@ async function fallbackKeywordSearch(
 }
 
 /**
+ * Exact keyword lookup scoped to specific book/memoir sources so rare proper-noun
+ * mentions (e.g. "Venetia" inside a long military diary chunk) aren't buried by
+ * pure semantic similarity.
+ */
+export async function searchBookChunksByKeyword(
+  query: string,
+  sources: string[],
+  limit: number = 4
+): Promise<SearchResult[]> {
+  if (!sources.length) return [];
+  const STOPWORDS = new Set([
+    'about', 'after', 'also', 'and', 'any', 'are', 'before', 'between', 'book',
+    'diary', 'diaries', 'did', 'does', 'during', 'even', 'find', 'for', 'from',
+    'gossip', 'have', 'her', 'his', 'how', 'into', 'letter', 'letters', 'mention',
+    'mentions', 'more', 'not', 'oblique', 'opinion', 'passages', 'references',
+    'said', 'say', 'search', 'she', 'some', 'that', 'the', 'their', 'them',
+    'there', 'they', 'this', 'was', 'were', 'what', 'when', 'where', 'which',
+    'who', 'why', 'with', 'would',
+  ]);
+  const terms = [...new Set(
+    query
+      .split(/[^a-zA-Z0-9'-]+/)
+      .map((t) => t.trim())
+      .filter((t) => t.length >= 4 && !STOPWORDS.has(t.toLowerCase()))
+      .filter((t) => !/^(ridd?ell?|h[au]nkey|jenkins|levine|stevenson)$/i.test(t))
+  )].slice(0, 6);
+
+  if (!terms.length) return [];
+
+  const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const client = await clientPromise;
+  const collection = client.db(DB_NAME).collection(COLLECTION_NAME);
+
+  const regexPattern = terms.map(escapeRegex).join('|');
+  const docs = await collection
+    .find(
+      {
+        'new_metadata.source': sources.length === 1 ? sources[0] : { $in: sources },
+        'new_metadata.source_type': 'book',
+        content: { $regex: regexPattern, $options: 'i' },
+      },
+      { projection: { _id: 0, content: 1, new_metadata: 1, chunkIndex: 1 } }
+    )
+    .toArray();
+
+  // Rank by inverse-document-frequency so rare proper nouns (e.g. "Venetia")
+  // always outrank ubiquitous words (e.g. "Asquith") within a scoped book.
+  const termRegexes = terms.map((t) => ({ term: t, re: new RegExp(`\\b${escapeRegex(t)}`, 'i') }));
+  const docMatches = docs.map((doc) => {
+    const content = String(doc.content || '');
+    const matchedTerms = termRegexes.filter(({ re }) => re.test(content)).map(({ term }) => term);
+    return { doc, matchedTerms };
+  }).filter((item) => item.matchedTerms.length > 0);
+
+  const docFreq = new Map<string, number>();
+  for (const item of docMatches) {
+    for (const term of item.matchedTerms) {
+      docFreq.set(term, (docFreq.get(term) || 0) + 1);
+    }
+  }
+
+  const scored = docMatches
+    .map((item) => {
+      const idfScore = item.matchedTerms.reduce((sum, term) => sum + 1 / (docFreq.get(term) || 1), 0);
+      return { doc: item.doc, matched: item.matchedTerms.length, idfScore };
+    })
+    .sort((a, b) => b.idfScore - a.idfScore || b.matched - a.matched)
+    .slice(0, limit);
+
+  return scored.map(({ doc, idfScore }) => ({
+    content: doc.content,
+    source: doc.new_metadata?.source || '',
+    chunkIndex: doc.chunkIndex || 0,
+    score: Number((0.9 + Math.min(idfScore, 0.099)).toFixed(4)),
+    metadata: {
+      author: doc.new_metadata?.author,
+      recipient: doc.new_metadata?.recipient,
+      date: doc.new_metadata?.date,
+      source_type: doc.new_metadata?.source_type,
+      source: doc.new_metadata?.source || '',
+    },
+  }));
+}
+
+/**
  * Get unique sources from the document chunks collection
  */
 export async function getAvailableSources(): Promise<string[]> {

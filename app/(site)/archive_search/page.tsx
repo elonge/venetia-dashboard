@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect, useRef, KeyboardEvent } from 'react';
+import Link from 'next/link';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, FileQuestion } from 'lucide-react';
+import { Search, FileQuestion, ChevronDown, ChevronUp, Calendar } from 'lucide-react';
 import SocialNetworkGraph from '@/components/social-graph/SocialNetworkGraph';
 import { trackEvent } from '@/lib/mixpanel';
 
@@ -34,11 +35,21 @@ interface Suggestion {
 }
 
 const PAGE_SIZE = 20;
+const EXPANDED_MAX_CHARS = 1800;
+
+function toIsoDate(rawDate: string): string | null {
+  if (!rawDate) return null;
+  if (/^\d{4}-\d{2}-\d{2}/.test(rawDate)) return rawDate.slice(0, 10);
+  const parsed = new Date(rawDate);
+  if (Number.isNaN(parsed.valueOf())) return null;
+  return parsed.toISOString().slice(0, 10);
+}
 
 export default function SocialGraphPage() {
   const [viewMode, setViewMode] = useState<'search' | 'network'>('search');
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResponse | null>(null);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [dateFrom, setDateFrom] = useState('1912-01-01');
   const [dateTo, setDateTo] = useState('1916-12-31');
@@ -95,6 +106,7 @@ export default function SocialGraphPage() {
     if (page === 1) {
       setResults(null);
     }
+    setExpandedIds({});
 
     trackEvent('Archive Search: Performed', {
       query: trimmedQuery,
@@ -176,6 +188,21 @@ export default function SocialGraphPage() {
   const handlePageChange = (nextPage: number) => {
     if (!results || nextPage < 1 || nextPage === results.page) return;
     handleSearch({ page: nextPage });
+  };
+
+  const toggleExpand = (doc: SearchResult) => {
+    setExpandedIds((prev) => {
+      const next = !prev[doc._id];
+      trackEvent('Archive Search: Result Toggled', {
+        doc_id: doc._id,
+        author: doc.author,
+        recipient: doc.recipient || 'Diary',
+        date: toIsoDate(doc.date) || doc.date,
+        expanded: next,
+        query: results?.query || query,
+      });
+      return { ...prev, [doc._id]: next };
+    });
   };
 
   const totalCount = results?.total_count ?? results?.count ?? 0;
@@ -389,33 +416,89 @@ export default function SocialGraphPage() {
               </div>
 
               <div className="grid gap-6">
-                {results.documents.map((doc) => (
-                  <div key={doc._id} className="border p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow bg-white">
-                    <div className="flex justify-between items-start mb-2">
-                      <div>
-                        <h3 className="font-semibold text-lg text-stone-900">
-                          {doc.author} → {doc.recipient || 'Diary'}
-                        </h3>
-                        <p className="text-sm text-stone-500">
-                          {new Date(doc.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
-                        </p>
+                {results.documents.map((doc) => {
+                  const isExpanded = Boolean(expandedIds[doc._id]);
+                  const hasMoreText = Boolean(doc.snippet && doc.full_text && doc.full_text.length > 0);
+                  const isoDate = toIsoDate(doc.date);
+                  const expandedText =
+                    doc.full_text.length > EXPANDED_MAX_CHARS
+                      ? `${doc.full_text.slice(0, EXPANDED_MAX_CHARS).trimEnd()}…`
+                      : doc.full_text;
+
+                  return (
+                    <div
+                      key={doc._id}
+                      onClick={() => hasMoreText && toggleExpand(doc)}
+                      className={`border p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow bg-white ${
+                        hasMoreText ? 'cursor-pointer' : ''
+                      }`}
+                    >
+                      <div className="flex justify-between items-start gap-3 mb-2">
+                        <div>
+                          <h3 className="font-semibold text-lg text-stone-900">
+                            {doc.author} → {doc.recipient || 'Diary'}
+                          </h3>
+                          <p className="text-sm text-stone-500">
+                            {new Date(doc.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}
+                          </p>
+                        </div>
+                        <span className="text-xs uppercase bg-stone-200 px-2 py-1 rounded text-stone-600 shrink-0">
+                          {doc.source_type}
+                        </span>
                       </div>
-                      <span className="text-xs uppercase bg-stone-200 px-2 py-1 rounded text-stone-600">
-                        {doc.source_type}
-                      </span>
+                      {isExpanded ? (
+                        <p className="text-stone-700 text-sm leading-relaxed border-t pt-3 mt-2 font-serif whitespace-pre-line">
+                          {expandedText}
+                        </p>
+                      ) : doc.snippet ? (
+                        <div
+                          className="text-stone-700 text-sm leading-relaxed border-t pt-2 mt-2 font-serif"
+                          dangerouslySetInnerHTML={{ __html: doc.snippet }}
+                        />
+                      ) : (
+                        <p className="text-stone-700 text-sm leading-relaxed border-t pt-2 mt-2 font-serif whitespace-pre-line">
+                          {expandedText}
+                        </p>
+                      )}
+                      {(hasMoreText || isoDate) && (
+                        <div className="flex flex-wrap items-center justify-between gap-3 mt-3 pt-2 border-t border-stone-100 text-xs">
+                          {hasMoreText ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleExpand(doc);
+                              }}
+                              data-track-action={isExpanded ? 'Collapse archive result' : 'Expand archive result'}
+                              className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-stone-950 cursor-pointer px-0! py-0! bg-transparent"
+                            >
+                              {isExpanded ? (
+                                <>
+                                  Show excerpt <ChevronUp className="w-3.5 h-3.5" />
+                                </>
+                              ) : (
+                                <>
+                                  Read more context <ChevronDown className="w-3.5 h-3.5" />
+                                </>
+                              )}
+                            </button>
+                          ) : <span />}
+                          {isoDate && (
+                            <Link
+                              href={`/daily/${isoDate}`}
+                              onClick={(e) => e.stopPropagation()}
+                              data-track-action={`Open daily entry ${isoDate}`}
+                              className="inline-flex items-center gap-1 font-semibold text-amber-800 hover:text-amber-950 underline decoration-amber-800/30 underline-offset-2"
+                            >
+                              <Calendar className="w-3.5 h-3.5" />
+                              View {isoDate} daily archive
+                            </Link>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    {doc.snippet ? (
-                      <div
-                        className="text-stone-700 text-sm leading-relaxed border-t pt-2 mt-2 font-serif"
-                        dangerouslySetInnerHTML={{ __html: doc.snippet }}
-                      />
-                    ) : (
-                      <p className="text-stone-700 text-sm leading-relaxed border-t pt-2 mt-2">
-                        {doc.full_text}
-                      </p>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 md:flex-row md:items-center md:justify-between">

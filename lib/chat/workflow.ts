@@ -37,7 +37,7 @@ ${KNOWLEDGE_BASE}
 3.  **get_parliament_chunks_in_range**: Search Hansard/Parliament records. Use for official government statements, debates, or public stances.
 4.  **get_cabinet_chunks_in_range**: Search Cabinet papers. Use for secret government decisions, war strategy, or "what really happened" vs public statements.
 5.  **get_newspaper_chunks_in_range**: Search newspaper archives for public events, social happenings, or reported movements.
-6.  **get_historian_opinion**: Search secondary sources (books). Use for context, analysis, or consensus views.
+6.  **get_historian_opinion**: Search secondary sources and published memoir/diary books (including Roy Jenkins, Naomi Levine, The Asquiths, Lord Riddell's War Diary, Maurice Hankey: Man of Secrets, Frances Stevenson, Diana Cooper, Charles Lister, and The Annual Register 1914). Pass the \`historians\` filter (e.g. \`["Riddell"]\`, \`["Hankey"]\`, \`["Jenkins"]\`) to scope directly to those books.
 7.  **get_daily_locations_and_proximity**: Get geo-spatial data. Use for "where were they?", "were they together?", or mapping movements.
 8.  **find_dates_of_venetia_asquith_correspondance**: Find specific dates of letters matching a topic.
 9.  **get_weather_records**: Check historical weather.
@@ -67,11 +67,32 @@ ${KNOWLEDGE_BASE}
 - At the end of your response, suggest a follow-up question or topic for further exploration.
 `;
 
+function isContextLengthError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? '');
+  return /context window|context_length_exceeded|maximum context length|exceeds the context/i.test(message);
+}
+
+function buildCompactHistoryPrompt(message: string, history?: Message[]): string {
+  if (!history || history.length === 0) return message;
+  const recent = history
+    .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .slice(-8)
+    .map((m) => {
+      const label = m.role === 'user' ? 'User' : 'Assistant';
+      const trimmed = m.content.trim();
+      const snippet = trimmed.length > 1200 ? `${trimmed.slice(0, 1200)}…` : trimmed;
+      return `${label}: ${snippet}`;
+    });
+  if (recent.length === 0) return message;
+  return `Previous conversation context (compact summary):\n${recent.join('\n\n')}\n\nCurrent user request:\n${message}`;
+}
+
 // --- Runner ---
 export async function runAgentWorkflow(
   message: string, 
   conversationId: string,
-  onStatus?: (status: string) => void
+  onStatus?: (status: string) => void,
+  conversationHistory?: Message[]
 ) {
   const tools = [
     createGetCorrespondenceMetricsTool(onStatus),
@@ -97,62 +118,26 @@ export async function runAgentWorkflow(
 
   try {
     console.log('🤖 [Agent] Executing workflow for message:', conversationId);
-    const config = conversationId ? { previousResponseId:conversationId} : undefined;
-    const result = await run(historianAgent, message, config);
+    const config = conversationId ? { previousResponseId: conversationId } : undefined;
+    let result;
+    try {
+      result = await run(historianAgent, message, config);
+    } catch (error) {
+      if (conversationId && isContextLengthError(error)) {
+        console.warn('⚠️ [Agent] Context window exceeded with previousResponseId; retrying with compact history');
+        onStatus?.('Refreshing conversation context...');
+        const compactPrompt = buildCompactHistoryPrompt(message, conversationHistory);
+        result = await run(historianAgent, compactPrompt);
+      } else {
+        throw error;
+      }
+    }
 
     if (!result.finalOutput) {
       throw new Error('Agent run completed without a final output.');
     }
     
-    const sources: any[] = [];
     console.log('📝 [Agent] Final Answer Generated');
-
-    // Iterate through agent execution history to extract sources from tool outputs.
-    // This logic reconstructs the 'sources' list for debugging or potential usage, 
-    // although the final answer usually contains its own formatted citations.
-    // for (const msg of result.history) {
-    //   if (msg.type !== 'function_call_result') continue;
-
-    //   const outputText =
-    //     typeof msg.output === 'string'
-    //       ? msg.output
-    //       : msg.output && typeof msg.output === 'object' && 'type' in msg.output && msg.output.type === 'text'
-    //         ? msg.output.text
-    //         : null;
-
-    //   if (!outputText) continue;
-
-    //   try {
-    //     const data = JSON.parse(outputText);
-    //     if (!Array.isArray(data)) continue;
-
-    //     for (const item of data) {
-    //       if (item?.content && (item.source || item.metadata)) {
-    //         sources.push({
-    //           source: item.source || item.metadata?.documentTitle || 'Unknown',
-    //           documentTitle: item.metadata?.documentTitle || item.source,
-    //           chunkIndex: item.chunkIndex || 0,
-    //           score: item.score || 1.0,
-    //           content: item.content
-    //         });
-    //       } else if (item?.date && item.geo_coords) {
-    //         sources.push({
-    //           source: 'Daily Locations',
-    //           documentTitle: `Location Data: ${item.date}`,
-    //           chunkIndex: 0,
-    //           score: 1.0
-    //         });
-    //       } else if (typeof item?.score === 'number') {
-    //         sources.push({
-    //           source: 'Sentiment Analysis',
-    //           documentTitle: `Analysis: ${item.date}`,
-    //           chunkIndex: 0,
-    //           score: 1.0
-    //         });
-    //       }
-    //     }
-    //   } catch (_e) {}
-    // }
 
     return {output: result.finalOutput, responseId: result.lastResponseId};
   } catch (error) {

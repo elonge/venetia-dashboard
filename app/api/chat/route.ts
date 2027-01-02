@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { message, conversationId = "" } = body;
+    const { message, conversationId = "", conversationHistory = [] } = body;
 
     if (!message) {
       return NextResponse.json(
@@ -54,9 +54,14 @@ export async function POST(request: NextRequest) {
 
           // 2. Execute Agent Workflow (Planner -> Tools -> Answer)
           console.log('🤖 Starting Agent Workflow for:');
-          const result = await runAgentWorkflow(message, conversationId, (status) => {
-             controller.enqueue(encoder.encode(`data: ${JSON.stringify({ status })}\n\n`));
-          });
+          const result = await runAgentWorkflow(
+            message,
+            conversationId,
+            (status) => {
+              controller.enqueue(encoder.encode(`data: ${JSON.stringify({ status })}\n\n`));
+            },
+            Array.isArray(conversationHistory) ? conversationHistory : []
+          );
           
           // 3. Send Final Result
           controller.enqueue(encoder.encode(`data: ${JSON.stringify({ 
